@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light dark;
   /* Material 3 Color Tokens (Dark Theme Glassmorphic) */
   --md-sys-color-primary: #a8c8ff;
   --md-sys-color-on-primary: #003062;
@@ -59,6 +60,9 @@
   --trans-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --trans-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --trans-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  accent-color: var(--md-sys-color-primary);
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
 }
 
 /* Reset & Global */
@@ -78,9 +82,9 @@ body {
     radial-gradient(at 0% 100%, rgba(0, 70, 137, 0.15) 0px, transparent 50%);
   background-attachment: fixed;
   color: var(--md-sys-color-on-surface);
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -136,8 +140,8 @@ p, span, div, li, td, th, input, select, textarea, label {
 /* App Shell Layout */
 .app-container {
   display: flex;
-  width: 100vw;
-  min-height: 100vh;
+  width: 100%;
+  min-height: 100dvh;
 }
 
 /* ==========================================================================
@@ -301,9 +305,10 @@ p, span, div, li, td, th, input, select, textarea, label {
 .main-viewport {
   margin-left: 92px;
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .m3-top-bar {
@@ -2131,5 +2136,134 @@ body.light-mode .score-modal-close {
 
 body.light-mode .score-modal-section {
   border-top-color: #e2e8f0;
+}
+
+/* ==========================================================================
+   Modern Clean UI, Fluid Typography & Accessibility Upgrade
+   ========================================================================== */
+
+/* 1. Fluid Typography (clamp with max <= 2.5x min for WCAG 1.4.4 zoom) */
+.glass-hero h1 {
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.35rem);
+  line-height: 1.18;
+}
+
+.glass-hero p {
+  font-size: clamp(0.92rem, 0.88rem + 0.25vw, 1.05rem);
+  line-height: 1.6;
+}
+
+.stat-val {
+  font-size: clamp(1.55rem, 1.3rem + 1.1vw, 2.15rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Refined Surface Depth & Clean Glass Highlights */
+.m3-card {
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px -10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.m3-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 38px -12px rgba(0, 0, 0, 0.45);
+}
+
+body.light-mode .m3-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px -8px rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode .m3-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 34px -10px rgba(15, 23, 42, 0.12);
+}
+
+.glass-hero {
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 16px 40px -14px rgba(0, 0, 0, 0.4);
+}
+
+body.light-mode .glass-hero {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08);
+}
+
+/* 3. Natural Tactile Interactions & Keyboard Focus-Visible */
+:where(button, .m3-btn, .theme-toggle-btn, .m3-nav-item, .m3-chip) {
+  transition: transform 150ms ease-out,
+              box-shadow 150ms ease-out,
+              background-color 150ms ease-out,
+              border-color 150ms ease-out;
+}
+
+:where(button, .m3-btn, .theme-toggle-btn, .m3-chip):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+body.light-mode :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: #2563eb;
+}
+
+/* 4. Touch-friendly minimum target size on inputs & buttons */
+.m3-input,
+.m3-select,
+.m3-btn {
+  min-height: 44px;
+}
+
+/* 5. Legacy WebKit Scrollbar Fallback */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* 6. Respect Reduced Motion & Forced Colors Accessibility Modes */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-card,
+  .glass-hero,
+  .m3-nav-rail,
+  .m3-top-bar,
+  .m3-btn,
+  .status-badge,
+  .theme-toggle-btn {
+    border: 1px solid CanvasText !important;
+    box-shadow: none !important;
+  }
 }
 
