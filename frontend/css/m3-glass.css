@@ -2287,37 +2287,55 @@ body.light-mode :where(a, button, input, select, textarea, summary, [tabindex]):
   }
 }
 
-/* 7. Scoring Matrix Collapsible Dropdown (<details>) */
-.scoring-accordion {
-  padding: 1rem 1.35rem;
+/* 7. Scoring Guide Trigger & Native <dialog> Modal */
+.scoring-guide-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 6px 14px;
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface-1);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.scoring-accordion-summary {
-  list-style: none;
+.scoring-guide-trigger:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-surface-2);
+}
+
+.scoring-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass-surface-3);
+  color: var(--md-sys-color-on-surface);
+  max-width: min(960px, calc(100vw - 2rem));
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.scoring-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.scoring-dialog-inner {
+  padding: 1.5rem;
+}
+
+.scoring-dialog-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.scoring-accordion-summary::-webkit-details-marker {
-  display: none;
-}
-
-.scoring-chevron {
-  color: var(--md-sys-color-on-surface-variant);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.scoring-accordion[open] .scoring-chevron {
-  transform: rotate(180deg);
-}
-
-.scoring-accordion-body {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--glass-border);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--glass-border);
 }
 

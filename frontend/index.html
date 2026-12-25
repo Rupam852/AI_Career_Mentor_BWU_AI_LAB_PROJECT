@@ -130,79 +130,7 @@
           </div>
         </div>
 
-        <!-- Direct AI Model Intelligence, Scoring Architecture & Accuracy Dropdown -->
-        <details class="m3-card scoring-accordion" style="margin-bottom: 2rem;">
-          <summary class="scoring-accordion-summary">
-            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-              <span class="material-symbols-outlined" style="color:var(--glow-cyan); font-size:22px;">insights</span>
-              <div>
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--md-sys-color-on-surface); margin: 0;">
-                  AI Scoring Engine & Model Accuracy Matrix
-                </h2>
-                <p style="color: var(--md-sys-color-on-surface-variant); font-size: 0.83rem; margin: 2px 0 0 0;">
-                  94.2% Overall Precision • ±2.1 Pts Margin • 1.6M Verified Records
-                </p>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:0.65rem;">
-              <span class="badge-pill badge-green">94.2% Precision</span>
-              <span class="material-symbols-outlined scoring-chevron">expand_more</span>
-            </div>
-          </summary>
-
-          <div class="scoring-accordion-body">
-            <div class="score-grid-3col">
-            <!-- Card 1: How Scores are Derived -->
-            <div class="score-feature-card">
-              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
-                <span class="material-symbols-outlined" style="color:var(--glow-cyan); font-size:1.4rem;">calculate</span>
-                <strong style="font-size:1.1rem; color:#fff;">1. How Scores are Calculated</strong>
-              </div>
-              <ul style="margin:0 0 0 1.1rem; font-size:0.86rem; color:var(--md-sys-color-on-surface-variant); line-height:1.55; padding:0;">
-                <li><strong>Resume ATS (0–100):</strong> 40% Keyword Match • 25% Experience • 25% Verified Certs • 10% Layout Structure</li>
-                <li><strong>Skill Readiness (%):</strong> Direct benchmark alignment with 200,000 verified industry role requirements</li>
-                <li><strong>LinkedIn & GitHub:</strong> Recruiter algorithmic visibility, code consistency, streaks & repository depth</li>
-                <li><strong>Salary Predictor:</strong> Multi-feature regression calibrated on Numbeo 2026 purchasing power parity (PPP)</li>
-              </ul>
-            </div>
-
-            <!-- Card 2: Model Accuracy & Verification -->
-            <div class="score-feature-card">
-              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
-                <span class="material-symbols-outlined" style="color:var(--glow-emerald); font-size:1.4rem;">verified_user</span>
-                <strong style="font-size:1.1rem; color:#fff;">2. Verified Model Accuracy</strong>
-              </div>
-              <ul style="margin:0 0 0 1.1rem; font-size:0.86rem; color:var(--md-sys-color-on-surface-variant); line-height:1.55; padding:0;">
-                <li><strong>Resume ATS Model:</strong> <strong>94.2% Match Accuracy</strong> with tight residual error margin of only <strong>±2.1 points</strong></li>
-                <li><strong>Salary Prediction:</strong> <strong>R² = 0.984 (98.4% Precision)</strong> with Mean Absolute Error of ±$2,840/year</li>
-                <li><strong>GitHub & LinkedIn:</strong> <strong>99.4% – 99.7%</strong> verified recruiter classification precision</li>
-                <li><strong>Skill Gap Duration:</strong> <strong>82% Time Accuracy</strong> (Schedule drift &lt; 3 weeks)</li>
-              </ul>
-            </div>
-
-            <!-- Card 3: Action Plan by Score Range -->
-            <div class="score-feature-card">
-              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
-                <span class="material-symbols-outlined" style="color:var(--glow-amber); font-size:1.4rem;">rocket_launch</span>
-                <strong style="font-size:1.1rem; color:#fff;">3. Action Plan by Score Tier</strong>
-              </div>
-              <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.84rem; line-height:1.45;">
-                <div style="background:rgba(239, 68, 68, 0.1); border-left:3px solid #ef4444; padding:0.4rem 0.6rem; border-radius:4px;">
-                  <strong style="color:#f87171;">Score &lt; 50 (Needs Work):</strong> Inject missing technical keywords & build 2 core GitHub projects to pass ATS filters.
-                </div>
-                <div style="background:rgba(245, 158, 11, 0.1); border-left:3px solid #f59e0b; padding:0.4rem 0.6rem; border-radius:4px;">
-                  <strong style="color:#fbbf24;">Score 50–75 (Competitive):</strong> Add 1 industry certification & optimize LinkedIn headline for recruiter reach.
-                </div>
-                <div style="background:rgba(16, 185, 129, 0.1); border-left:3px solid #10b981; padding:0.4rem 0.6rem; border-radius:4px;">
-                  <strong style="color:#34d399;">Score 75+ (Interview Ready):</strong> Apply directly to target companies & practice in the Interview Simulator!
-                </div>
-              </div>
-            </div>
-          </div>
-          </div>
-        </details>
-
-        <!-- Section Header with Clean Segmented View Switcher -->
+        <!-- Section Header with Clean Segmented View Switcher & Scoring Guide Button -->
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
           <div>
             <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--md-sys-color-on-surface); display:flex; align-items:center; gap:0.5rem; margin:0;">
@@ -214,16 +142,89 @@
             </p>
           </div>
 
-          <!-- Compact Segmented Tab Switcher -->
-          <div style="display:inline-flex; align-items:center; gap:4px; background:var(--glass-surface-1); padding:4px; border-radius:12px; border:1px solid var(--glass-border);">
-            <button type="button" id="btn-view-user" class="active-view" onclick="switchModelView('user')" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; min-height:34px; border-radius:8px; border:none; background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary); font-size:0.82rem; font-weight:600; cursor:pointer;">
-              Overview
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" class="scoring-guide-trigger" onclick="document.getElementById('scoring-guide-dialog').showModal()">
+              <span class="material-symbols-outlined" style="font-size:17px;">insights</span>
+              Scoring Guide
             </button>
-            <button type="button" id="btn-view-tech" onclick="switchModelView('tech')" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; min-height:34px; border-radius:8px; border:none; background:transparent; color:var(--md-sys-color-on-surface-variant); font-size:0.82rem; font-weight:600; cursor:pointer;">
-              ML Metrics
-            </button>
+
+            <!-- Compact Segmented Tab Switcher -->
+            <div style="display:inline-flex; align-items:center; gap:4px; background:var(--glass-surface-1); padding:4px; border-radius:12px; border:1px solid var(--glass-border);">
+              <button type="button" id="btn-view-user" class="active-view" onclick="switchModelView('user')" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; min-height:34px; border-radius:8px; border:none; background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary); font-size:0.82rem; font-weight:600; cursor:pointer;">
+                Overview
+              </button>
+              <button type="button" id="btn-view-tech" onclick="switchModelView('tech')" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; min-height:34px; border-radius:8px; border:none; background:transparent; color:var(--md-sys-color-on-surface-variant); font-size:0.82rem; font-weight:600; cursor:pointer;">
+                ML Metrics
+              </button>
+            </div>
           </div>
         </div>
+
+        <!-- Native Modal Dialog for Scoring Engine & Accuracy Matrix -->
+        <dialog id="scoring-guide-dialog" class="scoring-dialog" onclick="if(event.target === this) this.close()">
+          <div class="scoring-dialog-inner">
+            <div class="scoring-dialog-header">
+              <div>
+                <h3 style="margin:0; font-size:1.2rem; color:var(--md-sys-color-on-surface); display:flex; align-items:center; gap:0.5rem;">
+                  <span class="material-symbols-outlined" style="color:var(--glow-cyan);">insights</span>
+                  AI Scoring Engine & Accuracy Guide
+                </h3>
+                <p style="margin:4px 0 0 0; font-size:0.84rem; color:var(--md-sys-color-on-surface-variant);">
+                  94.2% Overall Precision • ±2.1 Pts Margin • 1.6M Verified Records
+                </p>
+              </div>
+              <button type="button" class="score-modal-close" onclick="document.getElementById('scoring-guide-dialog').close()" aria-label="Close Scoring Guide">
+                <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+              </button>
+            </div>
+
+            <div class="score-grid-3col">
+              <div class="score-feature-card">
+                <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+                  <span class="material-symbols-outlined" style="color:var(--glow-cyan); font-size:1.3rem;">calculate</span>
+                  <strong style="font-size:1rem; color:var(--md-sys-color-on-surface);">1. How Scores Work</strong>
+                </div>
+                <ul style="margin:0 0 0 1.1rem; font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); line-height:1.55; padding:0;">
+                  <li><strong>Resume ATS (0–100):</strong> 40% Keywords • 25% Experience • 25% Certs • 10% Structure</li>
+                  <li><strong>Skill Readiness:</strong> Benchmarked against 200k industry role requirements</li>
+                  <li><strong>LinkedIn & GitHub:</strong> Recruiter visibility, streaks & repo depth</li>
+                  <li><strong>Salary Predictor:</strong> Numbeo 2026 Purchasing Power Parity (PPP)</li>
+                </ul>
+              </div>
+
+              <div class="score-feature-card">
+                <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+                  <span class="material-symbols-outlined" style="color:var(--glow-emerald); font-size:1.3rem;">verified_user</span>
+                  <strong style="font-size:1rem; color:var(--md-sys-color-on-surface);">2. Verified Accuracy</strong>
+                </div>
+                <ul style="margin:0 0 0 1.1rem; font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); line-height:1.55; padding:0;">
+                  <li><strong>Resume ATS:</strong> 94.2% match (±2.1 pts margin)</li>
+                  <li><strong>Salary Model:</strong> R² = 0.984 (±$2,840/yr MAE)</li>
+                  <li><strong>GitHub & LinkedIn:</strong> 99.4% – 99.7% precision</li>
+                  <li><strong>Skill Gap:</strong> 82% time accuracy (&lt; 3 weeks drift)</li>
+                </ul>
+              </div>
+
+              <div class="score-feature-card">
+                <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+                  <span class="material-symbols-outlined" style="color:var(--glow-amber); font-size:1.3rem;">rocket_launch</span>
+                  <strong style="font-size:1rem; color:var(--md-sys-color-on-surface);">3. Score Tiers</strong>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.83rem; line-height:1.45;">
+                  <div style="background:rgba(239, 68, 68, 0.1); border-left:3px solid #ef4444; padding:0.45rem 0.6rem; border-radius:4px;">
+                    <strong style="color:#f87171;">&lt; 50 (Needs Work):</strong> Add missing keywords & 2 core GitHub projects.
+                  </div>
+                  <div style="background:rgba(245, 158, 11, 0.1); border-left:3px solid #f59e0b; padding:0.45rem 0.6rem; border-radius:4px;">
+                    <strong style="color:#fbbf24;">50–75 (Competitive):</strong> Add 1 certification & optimize LinkedIn headline.
+                  </div>
+                  <div style="background:rgba(16, 185, 129, 0.1); border-left:3px solid #10b981; padding:0.45rem 0.6rem; border-radius:4px;">
+                    <strong style="color:#34d399;">75+ (Interview Ready):</strong> Apply to target roles & practice in Interview Prep.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </dialog>
 
         <!-- 1. USER-FRIENDLY PERFORMANCE GRID (Default) -->
         <div id="grid-models-user" class="metric-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
