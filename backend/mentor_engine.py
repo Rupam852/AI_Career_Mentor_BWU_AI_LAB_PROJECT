@@ -636,7 +636,10 @@ class CareerMentorEngine:
         Extracts features, determines primary focus area, and executes ML prediction.
         """
         import urllib.request
+        import urllib.error
         import json
+        import time
+        import re
         from collections import Counter
 
         # Extract clean username from input (URL or raw username)
@@ -650,10 +653,23 @@ class CareerMentorEngine:
         if not username:
             return {"error": "Please provide a valid GitHub username or profile URL."}
 
+        # Check 15-minute in-memory cache to avoid redundant GitHub requests
+        cache = getattr(self, "_github_cache", {})
+        cache_key = username.lower()
+        cached_entry = cache.get(cache_key)
+        if cached_entry and (time.time() - cached_entry["ts"] < 900):
+            return cached_entry["data"]
+
         headers = {
             "User-Agent": "AI-Career-Mentor-Suite-Engine",
             "Accept": "application/vnd.github.v3+json"
         }
+        github_token = os.getenv("GITHUB_TOKEN", "").strip()
+        if github_token:
+            headers["Authorization"] = f"Bearer {github_token}"
+
+        user_data = None
+        repos_data = None
 
         try:
             # 1. Fetch user core profile
@@ -671,9 +687,13 @@ class CareerMentorEngine:
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return {"error": f"GitHub user '{username}' was not found."}
-            elif e.code == 403:
-                return {"error": "GitHub API rate limit reached. Please wait a minute or enter details manually."}
-            return {"error": f"GitHub API returned error {e.code}: {e.reason}"}
+            elif e.code in (403, 429):
+                # Fallback to public GitHub profile HTML when REST API IP quota is exhausted
+                user_data, repos_data, fallback_err = self._fetch_github_web_fallback(username)
+                if fallback_err:
+                    return {"error": fallback_err}
+            else:
+                return {"error": f"GitHub API returned error {e.code}: {e.reason}"}
         except Exception as e:
             return {"error": f"Failed to connect to GitHub: {str(e)}"}
 
@@ -763,7 +783,7 @@ class CareerMentorEngine:
             focus_area=focus_area,
         )
 
-        return {
+        result = {
             "success": True,
             "username": username,
             "display_name": display_name,
@@ -792,6 +812,108 @@ class CareerMentorEngine:
             },
             "ml_evaluation": ml_eval,
         }
+
+        if not hasattr(self, "_github_cache"):
+            self._github_cache = {}
+        self._github_cache[cache_key] = {"ts": time.time(), "data": result}
+        return result
+
+    def _fetch_github_web_fallback(self, username: str):
+        """
+        Scrapes public GitHub profile and repositories HTML as a fallback
+        when api.github.com hits the unauthenticated 60 req/hr IP limit.
+        """
+        import urllib.request
+        import urllib.error
+        import html as html_lib
+        import re
+
+        web_headers = {
+            "User-Agent": "Mozilla/5.0 (compatible; AI-Career-Mentor/1.0)",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        try:
+            prof_req = urllib.request.Request(f"https://github.com/{username}", headers=web_headers)
+            with urllib.request.urlopen(prof_req, timeout=10) as resp:
+                prof_html = resp.read().decode("utf-8", errors="ignore")
+
+            repos_req = urllib.request.Request(f"https://github.com/{username}?tab=repositories", headers=web_headers)
+            with urllib.request.urlopen(repos_req, timeout=10) as resp:
+                repos_html = resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None, None, f"GitHub user '{username}' was not found."
+            return None, None, "GitHub API rate limit reached. Please wait a minute or enter details manually."
+        except Exception:
+            return None, None, "GitHub API rate limit reached. Please wait a minute or enter details manually."
+
+        def _parse_num(pattern, text, default=0):
+            m = re.search(pattern, text, re.S | re.I)
+            if not m:
+                return default
+            raw = m.group(1).strip().lower().replace(",", "")
+            try:
+                if raw.endswith("k"):
+                    return int(float(raw[:-1]) * 1000)
+                if raw.endswith("m"):
+                    return int(float(raw[:-1]) * 1000000)
+                return int(float(raw))
+            except Exception:
+                return default
+
+        name_m = re.search(r'class="p-name[^"]*"[^>]*>(.*?)</span>', prof_html, re.S)
+        display_name = html_lib.unescape(re.sub(r"<[^>]+>", "", name_m.group(1)).strip()) if name_m else username
+        if not display_name:
+            display_name = username
+
+        bio_m = re.search(r'class="p-note user-profile-bio[^"]*"[^>]*>(.*?)</div>', prof_html, re.S)
+        bio = html_lib.unescape(re.sub(r"<[^>]+>", "", bio_m.group(1)).strip()) if bio_m else ""
+
+        public_repos = _parse_num(r'Repositories\s*<span[^>]*class="Counter"[^>]*>\s*([\d.,km]+)', prof_html, 0)
+        followers = _parse_num(r'([\d.,km]+)\s*</span>\s*followers', prof_html, 0)
+        following = _parse_num(r'([\d.,km]+)\s*</span>\s*following', prof_html, 0)
+
+        langs = re.findall(r'itemprop="programmingLanguage"[^>]*>(.*?)</span>', repos_html, re.S)
+        repos_data = []
+        blocks = re.split(r'<li[^>]*itemprop="owns"', repos_html)[1:]
+        for idx, block in enumerate(blocks):
+            lang_m = re.search(r'itemprop="programmingLanguage"[^>]*>(.*?)</span>', block, re.S)
+            star_m = re.search(r'/stargazers"[^>]*>.*?([\d.,]+)\s*</a>', block, re.S)
+            fork_m = re.search(r'/forks"[^>]*>.*?([\d.,]+)\s*</a>', block, re.S)
+            is_fork = "Forked from" in block
+            repos_data.append({
+                "language": html_lib.unescape(lang_m.group(1).strip()) if lang_m else None,
+                "stargazers_count": int(star_m.group(1).replace(",", "")) if star_m else 0,
+                "forks_count": int(fork_m.group(1).replace(",", "")) if fork_m else 0,
+                "fork": is_fork,
+                "size": 50,
+            })
+
+        if not repos_data and langs:
+            for l in langs:
+                repos_data.append({
+                    "language": html_lib.unescape(l.strip()),
+                    "stargazers_count": 0,
+                    "forks_count": 0,
+                    "fork": False,
+                    "size": 50,
+                })
+
+        if public_repos == 0 and repos_data:
+            public_repos = len(repos_data)
+
+        user_data = {
+            "public_repos": public_repos,
+            "followers": followers,
+            "following": following,
+            "bio": bio,
+            "avatar_url": f"https://github.com/{username}.png",
+            "name": display_name,
+            "html_url": f"https://github.com/{username}",
+            "company": "",
+            "location": "",
+        }
+        return user_data, repos_data, None
 
     # =========================================================================
     # 7. Global Salary Predictor (Real-Data Enriched & Multi-Currency)
