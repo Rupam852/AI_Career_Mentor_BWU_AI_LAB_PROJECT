@@ -76,22 +76,36 @@ function initNavigation() {
         }
     }, { passive: false });
 
+    function activateSection(target, updateHistory = true) {
+        const matchedItem = Array.from(navItems).find(i => i.getAttribute("data-target") === target);
+        if (!matchedItem) return;
+
+        navItems.forEach(i => i.classList.remove("active"));
+        matchedItem.classList.add("active");
+
+        sections.forEach(s => {
+            s.style.display = (s.id === target) ? "block" : "none";
+        });
+
+        if (topTitle) {
+            const label = matchedItem.querySelector(".nav-label")?.textContent || "Dashboard";
+            topTitle.textContent = label;
+        }
+
+        sessionStorage.setItem("active_section", target);
+        if (updateHistory) {
+            const hashSlug = target.replace(/^section-/, "");
+            if (window.location.hash !== `#${hashSlug}`) {
+                history.pushState(null, "", `#${hashSlug}`);
+            }
+        }
+    }
+
     navItems.forEach(item => {
         item.addEventListener("click", (e) => {
             e.preventDefault();
             const target = item.getAttribute("data-target");
-            
-            navItems.forEach(i => i.classList.remove("active"));
-            item.classList.add("active");
-
-            sections.forEach(s => {
-                s.style.display = (s.id === target) ? "block" : "none";
-            });
-
-            if (topTitle) {
-                const label = item.querySelector(".nav-label")?.textContent || "Dashboard";
-                topTitle.textContent = label;
-            }
+            activateSection(target, true);
 
             // Close mobile drawer after selection on mobile
             if (window.innerWidth <= 768) {
@@ -101,6 +115,23 @@ function initNavigation() {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
     });
+
+    function restoreFromHashOrStorage() {
+        const rawHash = window.location.hash.replace(/^#/, "").trim();
+        const candidate = rawHash
+            ? (rawHash.startsWith("section-") ? rawHash : `section-${rawHash}`)
+            : sessionStorage.getItem("active_section");
+
+        if (candidate && document.getElementById(candidate)) {
+            activateSection(candidate, false);
+        } else {
+            activateSection("section-dashboard", false);
+        }
+    }
+
+    restoreFromHashOrStorage();
+    window.addEventListener("hashchange", restoreFromHashOrStorage);
+    window.addEventListener("popstate", restoreFromHashOrStorage);
 }
 
 // Load Dropdown Mappings from FastAPI
