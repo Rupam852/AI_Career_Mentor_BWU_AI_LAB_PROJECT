@@ -62,7 +62,8 @@
   --trans-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
   accent-color: var(--md-sys-color-primary);
-  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
   --in-oklab: ;
 }
 
@@ -176,20 +177,7 @@ p, span, div, li, td, th, input, select, textarea, label {
   bottom: 0;
   z-index: 100;
   transition: width var(--trans-normal);
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
-}
-
-.m3-nav-rail::-webkit-scrollbar {
-  width: 4px;
-}
-
-.m3-nav-rail::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
+  overflow: hidden;
 }
 
 .m3-nav-rail:hover {
@@ -239,14 +227,12 @@ p, span, div, li, td, th, input, select, textarea, label {
   gap: 0.45rem;
   width: 100%;
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-
-.nav-items::-webkit-scrollbar {
-  display: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
 }
 
 .m3-nav-item {
@@ -2261,12 +2247,15 @@ body.light-mode :where(a, button, input, select, textarea, summary, [tabindex]):
 /* 5. Legacy WebKit Scrollbar Fallback */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.45);
+    background: rgba(148, 163, 184, 0.35);
     border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.55);
   }
   ::-webkit-scrollbar-track {
     background: transparent;
