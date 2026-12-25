@@ -2445,3 +2445,116 @@ body.light-mode .m3-btn-primary {
   }
 }
 
+/* 10. SaaS Sidebar & Top Bar Layout */
+@media (min-width: 1025px) {
+  .m3-nav-rail {
+    width: 248px;
+    align-items: stretch;
+    padding: 1.15rem 0.85rem;
+  }
+
+  .m3-nav-rail:hover {
+    width: 248px;
+  }
+
+  .m3-nav-rail .brand-text,
+  .m3-nav-rail .nav-label {
+    opacity: 1;
+  }
+
+  .main-viewport {
+    margin-left: 248px;
+  }
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  letter-spacing: 0.01em;
+}
+
+.nav-group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 0.75rem 0.65rem 0.25rem;
+  opacity: 0.75;
+}
+
+.m3-nav-rail .m3-nav-item {
+  border-radius: 10px;
+  padding: 0.35rem 0.55rem;
+  gap: 0.65rem;
+}
+
+.m3-nav-rail .m3-nav-item .icon-wrapper {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.m3-nav-rail .m3-nav-item .material-symbols-outlined {
+  font-size: 1.22rem;
+}
+
+.m3-nav-rail .m3-nav-item.active {
+  background: rgba(125, 211, 252, 0.12);
+}
+
+body.light-mode .m3-nav-rail .m3-nav-item.active {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.m3-nav-rail .m3-nav-item.active .icon-wrapper {
+  background: transparent;
+  box-shadow: none;
+  color: var(--md-sys-color-primary);
+}
+
+.m3-nav-rail .m3-nav-item.active .nav-label {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+
+.nav-footer {
+  margin-top: auto;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface-1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.saas-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.breadcrumb-root {
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+.breadcrumb-sep {
+  color: var(--md-sys-color-outline);
+  font-weight: 400;
+}
+

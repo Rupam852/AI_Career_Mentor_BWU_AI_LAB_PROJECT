@@ -25,19 +25,25 @@
 <div class="app-container">
 
   <!-- ========================================================================
-       1. Material 3 Navigation Rail
+       1. SaaS Sidebar Navigation
        ======================================================================== -->
   <nav class="m3-nav-rail">
     <div class="nav-brand">
       <span class="material-symbols-outlined brand-icon">neurology</span>
-      <div class="brand-text">AI Career Mentor</div>
+      <div class="brand-meta">
+        <div class="brand-text">AI Career Mentor</div>
+        <div class="brand-sub">Intelligence Suite</div>
+      </div>
     </div>
 
     <div class="nav-items">
+      <div class="nav-group-label">Overview</div>
       <a href="#" class="m3-nav-item active" data-target="section-dashboard">
         <div class="icon-wrapper"><span class="material-symbols-outlined">dashboard</span></div>
         <span class="nav-label">Dashboard</span>
       </a>
+
+      <div class="nav-group-label">Career Tools</div>
       <a href="#" class="m3-nav-item" data-target="section-resume">
         <div class="icon-wrapper"><span class="material-symbols-outlined">description</span></div>
         <span class="nav-label">Resume ATS</span>
@@ -54,6 +60,8 @@
         <div class="icon-wrapper"><span class="material-symbols-outlined">quiz</span></div>
         <span class="nav-label">Interview Prep</span>
       </a>
+
+      <div class="nav-group-label">Growth &amp; Market</div>
       <a href="#" class="m3-nav-item" data-target="section-linkedin">
         <div class="icon-wrapper"><span class="material-symbols-outlined">share_reviews</span></div>
         <span class="nav-label">LinkedIn Audit</span>
@@ -71,10 +79,15 @@
         <span class="nav-label">Career Recommender</span>
       </a>
     </div>
+
+    <div class="nav-footer">
+      <span class="material-symbols-outlined" style="font-size:16px; color:var(--glow-cyan);">verified</span>
+      <span>1.6M+ Records • 8 Models</span>
+    </div>
   </nav>
 
   <!-- ========================================================================
-       2. Main Viewport & Top Bar
+       2. Main Viewport & SaaS Top Bar
        ======================================================================== -->
   <main class="main-viewport">
     
@@ -83,19 +96,20 @@
         <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <div class="page-title">
-          <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">smart_toy</span>
-          <span id="top-page-title">AI Career Mentor Hub</span>
+        <div class="page-title saas-breadcrumb">
+          <span class="breadcrumb-root">Workspace</span>
+          <span class="breadcrumb-sep">/</span>
+          <span id="top-page-title">Dashboard</span>
         </div>
       </div>
       <div class="top-status">
+        <span class="status-badge" id="nav-server-status" onclick="openServerModal()" style="cursor:pointer;" title="Click to view backend server status">
+          <span class="status-dot" id="nav-status-dot"></span> <span class="status-text" id="nav-status-text">8/8 ML Models Online</span>
+        </span>
         <!-- Light & Dark Mode Icon Toggle -->
         <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" title="Toggle Light & Dark Mode">
           <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
         </button>
-        <span class="status-badge" id="nav-server-status" onclick="openServerModal()" style="cursor:pointer;" title="Click to view backend server status">
-          <span class="status-dot" id="nav-status-dot"></span> <span class="status-text" id="nav-status-text">8/8 ML Models Online</span>
-        </span>
       </div>
     </header>
 
