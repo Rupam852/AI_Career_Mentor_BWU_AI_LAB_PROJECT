@@ -1139,9 +1139,9 @@ body.light-mode .card-title {
 }
 
 body.light-mode .stat-val {
-  background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 /* Light Mode Buttons: Soft light color background with black text */
@@ -1644,14 +1644,14 @@ body.light-mode {
   --glow-purple: #7c3aed;
   --glow-amber: #d97706;
 
-  /* Global soft white background */
-  background-color: #f8fafc !important;
+  /* Global soft paper-slate background */
+  background-color: #f1f4f8 !important;
   background-image: 
-    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(192, 132, 252, 0.09) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.08) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.09) 0px, transparent 50%) !important;
-  color: #0f172a !important;
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.07) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(167, 139, 250, 0.06) 0px, transparent 52%),
+    radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.05) 0px, transparent 52%),
+    radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.07) 0px, transparent 52%) !important;
+  color: #1e293b !important;
 }
 
 /* Headings & Text in Light Mode */
@@ -1662,29 +1662,28 @@ body.light-mode h4,
 body.light-mode .card-title,
 body.light-mode .brand-text,
 body.light-mode .page-title {
-  color: #0f172a !important;
+  color: #1e293b !important;
 }
 
 body.light-mode p,
 body.light-mode .glass-hero p {
-  color: #334155 !important;
+  color: #475569 !important;
 }
 
 body.light-mode strong {
-  color: #0f172a !important;
+  color: #1e293b !important;
 }
 
 body.light-mode .m3-label {
-  color: #1e293b !important;
+  color: #334155 !important;
   font-weight: 700;
 }
 
-/* High Contrast Stat Values in Light Mode */
+/* Clean Crisp Stat Values in Light Mode (Respects per-card accent colors) */
 body.light-mode .stat-val {
-  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: #0f172a !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 /* Cards & Containers in Light Mode */
