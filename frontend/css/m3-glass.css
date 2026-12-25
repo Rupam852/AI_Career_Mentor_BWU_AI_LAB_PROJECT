@@ -205,7 +205,6 @@ p, span, div, li, td, th, input, select, textarea, label {
   border-radius: var(--radius-md);
   border: 1px solid var(--glass-border);
   flex-shrink: 0;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
 }
 
 .brand-text {
@@ -1716,7 +1715,7 @@ body.light-mode .brand-icon {
   background: #dbeafe !important;
   color: #1d4ed8 !important;
   border-color: #bfdbfe !important;
-  box-shadow: 0 0 12px rgba(37, 99, 235, 0.2) !important;
+  box-shadow: none !important;
 }
 
 body.light-mode .m3-nav-item {
