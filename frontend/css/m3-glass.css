@@ -2595,13 +2595,21 @@ body.light-mode .m3-nav-rail .m3-nav-item.active {
   }
 
   .m3-select option {
-    padding: 0.55rem 0.75rem;
-    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    border-radius: 4px;
     font-size: 0.88rem;
     font-weight: 500;
     cursor: pointer;
     color: inherit;
     transition: background-color 0.12s ease;
+  }
+
+  .m3-select option:not(:last-child) {
+    border-bottom: 1px solid rgba(226, 232, 240, 0.09);
+  }
+
+  body.light-mode .m3-select option:not(:last-child) {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   }
 
   .m3-select option:disabled {
