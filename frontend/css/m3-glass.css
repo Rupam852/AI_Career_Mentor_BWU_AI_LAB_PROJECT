@@ -2384,3 +2384,64 @@ body.light-mode .m3-btn-primary {
   color: #ffffff;
 }
 
+/* 9. Unified Bento KPI Stat Bar */
+.kpi-bento-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 1.15rem 0.5rem;
+  margin-bottom: 1.75rem;
+  gap: 0;
+}
+
+.kpi-bento-item {
+  padding: 0.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kpi-bento-item:not(:last-child) {
+  border-inline-end: 1px solid var(--glass-border);
+}
+
+.kpi-bento-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.kpi-bento-val {
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  line-height: 1.15;
+  margin: 0.15rem 0;
+}
+
+.kpi-bento-sub {
+  font-size: 0.78rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 960px) {
+  .kpi-bento-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+  .kpi-bento-item:nth-child(2n) {
+    border-inline-end: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .kpi-bento-bar {
+    grid-template-columns: 1fr;
+  }
+  .kpi-bento-item:not(:last-child) {
+    border-inline-end: none;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 0.85rem;
+  }
+}
+

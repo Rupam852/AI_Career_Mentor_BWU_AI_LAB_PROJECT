@@ -106,27 +106,30 @@
 
       <!-- SECTION 0: DASHBOARD -->
       <section id="section-dashboard" class="app-section">
-        <!-- Top Overall KPI Summary -->
-        <div class="metric-grid">
-          <div class="m3-card">
-            <div class="card-title"><span class="material-symbols-outlined" style="color:var(--glow-cyan);">model_training</span> Total ML Models</div>
-            <div class="stat-val">8 / 8</div>
-            <div style="color: var(--md-sys-color-on-surface-variant); font-size: 0.85rem;">100% Trained & Verified</div>
+        <!-- Top Overall KPI Summary (Unified Bento Stat Bar) -->
+        <div class="m3-card kpi-bento-bar">
+          <div class="kpi-bento-item">
+            <div class="kpi-bento-label"><span class="material-symbols-outlined" style="color:var(--glow-cyan); font-size:18px;">model_training</span> Total ML Models</div>
+            <div class="stat-val kpi-bento-val">8 / 8</div>
+            <div class="kpi-bento-sub">100% Trained &amp; Verified</div>
           </div>
-          <div class="m3-card">
-            <div class="card-title"><span class="material-symbols-outlined" style="color:var(--glow-emerald);">dataset</span> Total Training Data</div>
-            <div class="stat-val" style="background: linear-gradient(135deg, #fff 0%, #34d399 100%); -webkit-background-clip: text;">1.6M+</div>
-            <div style="color: var(--md-sys-color-on-surface-variant); font-size: 0.85rem;">200k Rows Per Dataset</div>
+
+          <div class="kpi-bento-item">
+            <div class="kpi-bento-label"><span class="material-symbols-outlined" style="color:var(--glow-emerald); font-size:18px;">dataset</span> Training Data</div>
+            <div class="stat-val kpi-bento-val" style="color:var(--glow-emerald);">1.6M+</div>
+            <div class="kpi-bento-sub">200k Rows Per Dataset</div>
           </div>
-          <div class="m3-card">
-            <div class="card-title" id="kpi-stat-3-label"><span class="material-symbols-outlined" style="color:var(--glow-purple);">verified</span> Overall Accuracy</div>
-            <div class="stat-val" id="kpi-stat-3-val" style="background: linear-gradient(135deg, #fff 0%, #c084fc 100%); -webkit-background-clip: text;">94.2%</div>
-            <div id="kpi-stat-3-sub" style="color: var(--md-sys-color-on-surface-variant); font-size: 0.85rem;">Average Across All 8 Models</div>
+
+          <div class="kpi-bento-item">
+            <div class="kpi-bento-label" id="kpi-stat-3-label"><span class="material-symbols-outlined" style="color:var(--glow-purple); font-size:18px;">verified</span> Overall Accuracy</div>
+            <div class="stat-val kpi-bento-val" id="kpi-stat-3-val" style="color:var(--glow-purple);">94.2%</div>
+            <div class="kpi-bento-sub" id="kpi-stat-3-sub">Average Across All 8 Models</div>
           </div>
-          <div class="m3-card">
-            <div class="card-title" id="kpi-stat-4-label"><span class="material-symbols-outlined" style="color:var(--glow-amber);">workspace_premium</span> Reliability Tier</div>
-            <div class="stat-val" id="kpi-stat-4-val" style="background: linear-gradient(135deg, #fff 0%, #fbbf24 100%); -webkit-background-clip: text;">Grade A+</div>
-            <div id="kpi-stat-4-sub" style="color: var(--md-sys-color-on-surface-variant); font-size: 0.85rem;">Calibrated on 1.6M Data Records</div>
+
+          <div class="kpi-bento-item">
+            <div class="kpi-bento-label" id="kpi-stat-4-label"><span class="material-symbols-outlined" style="color:var(--glow-amber); font-size:18px;">workspace_premium</span> Reliability Tier</div>
+            <div class="stat-val kpi-bento-val" id="kpi-stat-4-val" style="color:var(--glow-amber);">Grade A+</div>
+            <div class="kpi-bento-sub" id="kpi-stat-4-sub">Calibrated on 1.6M Records</div>
           </div>
         </div>
 
