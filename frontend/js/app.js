@@ -32,9 +32,38 @@ function getApiUrl(endpoint) {
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initNavigation();
+    initSelectAutoClose();
     initServerHealthCheck();
     initForms();
 });
+
+function initSelectAutoClose() {
+    if (!CSS.supports("selector(:open)")) return;
+
+    document.querySelectorAll(".m3-select").forEach(sel => {
+        let closeTimer = null;
+
+        sel.addEventListener("mouseenter", () => {
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+        });
+
+        sel.addEventListener("mouseleave", () => {
+            if (closeTimer) clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => {
+                try {
+                    if (sel.matches(":open") && !sel.matches(":hover")) {
+                        sel.blur();
+                    }
+                } catch (_) {
+                    // Ignore browsers without :open pseudo-class support
+                }
+            }, 180);
+        });
+    });
+}
 
 // Navigation Handling
 function initNavigation() {
