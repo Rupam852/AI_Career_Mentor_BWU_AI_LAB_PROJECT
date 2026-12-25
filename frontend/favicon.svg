@@ -1,39 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="acmGrad" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+    <linearGradient id="acmGrad" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="55%" stop-color="#0ea5e9" />
       <stop offset="100%" stop-color="#38bdf8" />
     </linearGradient>
   </defs>
 
-  <!-- Clean Hexagon Frame -->
+  <!-- Upper Hexagon Arc (with clean gaps around bottom-left & top-right nodes) -->
   <path
-    d="M32 7L53.65 19.5V44.5L32 57L10.35 44.5V19.5L32 7Z"
+    d="M12 35.5V20.5L32 9L45.2 16.6"
     stroke="url(#acmGrad)"
-    stroke-width="4"
-    stroke-linejoin="round"
-  />
-
-  <!-- Ascending Neural Career Trajectory -->
-  <path
-    d="M21 41L31.5 32.5L42 21"
-    stroke="url(#acmGrad)"
-    stroke-width="4"
+    stroke-width="4.2"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
 
-  <!-- Upward Trajectory Arrow Tip -->
+  <!-- Lower Hexagon Arc (with clean gaps around bottom-left & top-right nodes) -->
   <path
-    d="M34.5 21H42V28.5"
+    d="M18.8 47.4L32 55L52 43.5V28.5"
     stroke="url(#acmGrad)"
-    stroke-width="4"
+    stroke-width="4.2"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
 
-  <!-- Neural Nodes -->
-  <circle cx="21" cy="41" r="4.2" fill="#2563eb" />
-  <circle cx="31.5" cy="32.5" r="4.2" fill="#0ea5e9" />
-  <circle cx="42" cy="21" r="4.2" fill="#38bdf8" />
+  <!-- Diagonal Connecting Segments Between the 3 Hollow Ring Nodes -->
+  <line x1="16.4" y1="41" x2="27.6" y2="34.5" stroke="url(#acmGrad)" stroke-width="4.2" stroke-linecap="round" />
+  <line x1="36.4" y1="29.5" x2="47.6" y2="23" stroke="url(#acmGrad)" stroke-width="4.2" stroke-linecap="round" />
+
+  <!-- 3 Hollow Ring Nodes -->
+  <circle cx="12" cy="43.5" r="5" stroke="#2563eb" stroke-width="4.2" />
+  <circle cx="32" cy="32" r="5" stroke="#0ea5e9" stroke-width="4.2" />
+  <circle cx="52" cy="20.5" r="5" stroke="#38bdf8" stroke-width="4.2" />
 </svg>
