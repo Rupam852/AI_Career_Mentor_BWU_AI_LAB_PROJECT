@@ -20,28 +20,28 @@
   --md-sys-color-tertiary-container: #573e5c;
   --md-sys-color-on-tertiary-container: #f9d8fc;
 
-  --md-sys-color-surface: #111318;
-  --md-sys-color-on-surface: #e2e2e9;
-  --md-sys-color-surface-variant: #44474f;
-  --md-sys-color-on-surface-variant: #c4c6d0;
+  --md-sys-color-surface: #141821;
+  --md-sys-color-on-surface: #d8dee9;
+  --md-sys-color-surface-variant: #2e3440;
+  --md-sys-color-on-surface-variant: #9aa5b8;
   
-  --md-sys-color-outline: #8e9099;
-  --md-sys-color-outline-variant: rgba(255, 255, 255, 0.12);
+  --md-sys-color-outline: #7b8496;
+  --md-sys-color-outline-variant: rgba(226, 232, 240, 0.1);
 
-  /* Glassmorphism Surface Container Tokens */
-  --glass-surface-1: rgba(30, 41, 59, 0.45);
-  --glass-surface-2: rgba(30, 41, 59, 0.65);
-  --glass-surface-3: rgba(15, 23, 42, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-border-hover: rgba(168, 200, 255, 0.35);
+  /* Glassmorphism Surface Container Tokens (Eye-Comfort Slate) */
+  --glass-surface-1: rgba(26, 33, 48, 0.68);
+  --glass-surface-2: rgba(28, 36, 52, 0.82);
+  --glass-surface-3: rgba(20, 26, 39, 0.92);
+  --glass-border: rgba(226, 232, 240, 0.08);
+  --glass-border-hover: rgba(147, 197, 253, 0.3);
   --glass-blur: blur(20px);
-  --glass-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.37);
+  --glass-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.32);
 
-  /* Accent Neon Glows */
-  --glow-cyan: #38bdf8;
-  --glow-emerald: #34d399;
-  --glow-purple: #c084fc;
-  --glow-amber: #fbbf24;
+  /* Soft Eye-Comfort Accents */
+  --glow-cyan: #7dd3fc;
+  --glow-emerald: #6ee7b7;
+  --glow-purple: #c4b5fd;
+  --glow-amber: #fcd34d;
 
   /* Ultra-Premium Tech Typography System (Outfit + Plus Jakarta Sans + JetBrains Mono) */
   --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -76,10 +76,10 @@ body {
   font-family: var(--font-family);
   background-color: var(--md-sys-color-surface);
   background-image: 
-    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(192, 132, 252, 0.1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.08) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(0, 70, 137, 0.15) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(125, 211, 252, 0.07) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(196, 181, 253, 0.06) 0px, transparent 52%),
+    radial-gradient(at 100% 100%, rgba(110, 231, 183, 0.05) 0px, transparent 52%),
+    radial-gradient(at 0% 100%, rgba(30, 58, 138, 0.1) 0px, transparent 52%);
   background-attachment: fixed;
   color: var(--md-sys-color-on-surface);
   min-height: 100dvh;
@@ -990,29 +990,35 @@ body.light-mode .status-dot.waking {
   transform: translateY(-1px);
 }
 
-/* Light Theme Variables & Overrides */
+/* Light Theme Variables & Overrides (Warm Paper-Slate for Eye Comfort) */
 body.light-mode {
-  --md-sys-color-surface: #f8fafc;
-  --md-sys-color-on-surface: #0f172a;
+  --md-sys-color-primary: #2563eb;
+  --md-sys-color-surface: #f1f4f8;
+  --md-sys-color-on-surface: #1e293b;
   --md-sys-color-surface-variant: #e2e8f0;
   --md-sys-color-on-surface-variant: #475569;
   --md-sys-color-outline: #94a3b8;
-  --md-sys-color-outline-variant: rgba(0, 0, 0, 0.08);
+  --md-sys-color-outline-variant: rgba(15, 23, 42, 0.08);
 
-  --glass-surface-1: rgba(255, 255, 255, 0.88);
-  --glass-surface-2: rgba(255, 255, 255, 0.95);
-  --glass-surface-3: #ffffff;
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --glass-border-hover: rgba(2, 132, 199, 0.35);
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --glass-surface-1: rgba(250, 251, 253, 0.86);
+  --glass-surface-2: rgba(252, 253, 255, 0.94);
+  --glass-surface-3: #f8fafc;
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-border-hover: rgba(37, 99, 235, 0.3);
+  --glass-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 
-  background-color: #f8fafc;
+  --glow-cyan: #0284c7;
+  --glow-emerald: #059669;
+  --glow-purple: #7c3aed;
+  --glow-amber: #d97706;
+
+  background-color: #f1f4f8;
   background-image:
-    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(192, 132, 252, 0.06) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.06) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(219, 234, 254, 0.5) 0px, transparent 50%);
-  color: #0f172a;
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.06) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(167, 139, 250, 0.05) 0px, transparent 52%),
+    radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.05) 0px, transparent 52%),
+    radial-gradient(at 0% 100%, rgba(219, 234, 254, 0.4) 0px, transparent 52%);
+  color: #1e293b;
 }
 
 /* Light Mode Nav Rail & Top Bar */
