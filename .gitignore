@@ -15,3 +15,9 @@ Thumbs.db
 AI_Career_Mentor_datasets/*.csv
 AI_Career_Mentor_models/*.csv
 backend/AI_Career_Mentor_models/*.csv
+
+# Environment & Generated Runtime Configs (Never commit real URLs or credentials)
+.env
+.env.*
+!.env.example
+frontend/config.js

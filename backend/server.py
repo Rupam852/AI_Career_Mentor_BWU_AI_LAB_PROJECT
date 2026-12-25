@@ -19,6 +19,12 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(BASE_DIR, ".env"))
+except ImportError:
+    pass
+
 from mentor_engine import CareerMentorEngine
 from country_data import COUNTRY_ECONOMIC_DATA, EXCHANGE_RATE_TO_USD, CURRENCY_SYMBOL
 
@@ -61,7 +67,7 @@ app = FastAPI(
 )
 
 # Enable CORS (supports Vercel frontend -> Render backend)
-# Optionally set ALLOWED_ORIGINS="https://your-app.vercel.app,http://localhost:3000"
+# Optionally set ALLOWED_ORIGINS="https://your-frontend-app.vercel.app,http://localhost:3000"
 _raw_origins = os.getenv("ALLOWED_ORIGINS", "*").strip()
 if _raw_origins == "*":
     _allow_origins = ["*"]

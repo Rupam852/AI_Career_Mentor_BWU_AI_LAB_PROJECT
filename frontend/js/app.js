@@ -8,7 +8,7 @@ let activeCharts = {};
 
 // Configurable API Base for Vercel Frontend -> Render Backend integration
 const APP_CONFIG = window.APP_CONFIG || {};
-const DEFAULT_BACKEND_URL = APP_CONFIG.BACKEND_URL || "https://ai-career-mentor-backend-gfoc.onrender.com";
+const DEFAULT_BACKEND_URL = APP_CONFIG.BACKEND_URL || "";
 const LOCAL_BACKEND_URL = APP_CONFIG.LOCAL_BACKEND_URL || "http://localhost:8000";
 
 const isLocalHost = (

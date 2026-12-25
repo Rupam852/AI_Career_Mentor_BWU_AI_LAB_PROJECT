@@ -1,3 +1,6 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "buildCommand": "node scripts/generate-config.js",
+  "outputDirectory": "."
 }

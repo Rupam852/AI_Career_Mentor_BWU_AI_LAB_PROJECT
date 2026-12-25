@@ -17,12 +17,15 @@ d:/AI_Career_Mentor_AI_LAB/
 │   ├── category_mappings.json       # Canonical dropdown lists & role mappings
 │   ├── requirements.txt             # Python Dependencies (FastAPI, Scikit-Learn, Pandas)
 │   ├── Procfile                     # Render Start Command
+│   ├── .env.example                 # Environment Variable Template (Copy to .env locally)
 │   ├── AI_Career_Mentor_models/     # 8 Trained Machine Learning Model Bundles (.pkl) & Metrics
 │   └── catalogs/                    # Curated Catalogs & Knowledge Bases
 │
 ├── frontend/                        # 🎨 Material 3 + Glassmorphism Static Frontend (Deploy to Vercel)
 │   ├── index.html                   # Single-page Web Application
-│   ├── config.js                    # Backend URL configuration (Render URL)
+│   ├── .env.example                 # Frontend Environment Template (Copy to .env locally)
+│   ├── config.example.js            # Example Runtime Config (config.js is gitignored & auto-generated)
+│   ├── scripts/generate-config.js   # Generates config.js from BACKEND_URL env var at build time
 │   ├── vercel.json                  # Vercel Frontend Deployment Configuration
 │   ├── css/m3-glass.css             # Custom Glassmorphism, Dark Mode, Animations & Mobile Drawer
 │   └── js/app.js                    # REST Client, GitHub Live Auto-Fetch, Dynamic API Connector
@@ -56,6 +59,25 @@ d:/AI_Career_Mentor_AI_LAB/
 
 ---
 
+## 🔐 Environment Variables Setup (`.env` / `.env.example`)
+
+This repository **never stores live deployment URLs or confidential credentials in GitHub**. Real `.env` files and generated `frontend/config.js` are gitignored.
+
+### For Local Development
+1. **Backend:** Copy `backend/.env.example` to `backend/.env` and set:
+   ```dotenv
+   ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+   PORT=8000
+   ```
+2. **Frontend:** Copy `frontend/.env.example` to `frontend/.env` and set:
+   ```dotenv
+   BACKEND_URL=https://your-backend-service.onrender.com
+   LOCAL_BACKEND_URL=http://localhost:8000
+   ```
+   Then run `node frontend/scripts/generate-config.js` (or double-click `run_webapp.bat`, which generates `frontend/config.js` automatically).
+
+---
+
 ## 🌐 Production Cloud Deployment Guide
 
 ### 1. Deploy Backend to Render (100% Free):
@@ -65,16 +87,18 @@ d:/AI_Career_Mentor_AI_LAB/
    - **Root Directory:** `backend`
    - **Build Command:** `pip install -r requirements.txt`
    - **Start Command:** `uvicorn server:app --host 0.0.0.0 --port $PORT`
-   - *(Optional)* **Environment Variable:** `ALLOWED_ORIGINS` = your Vercel URL (e.g. `https://your-app.vercel.app`) or `*`.
-4. Click **Deploy Web Service** ➔ Note your backend URL (e.g. `https://ai-career-mentor-backend-gfoc.onrender.com`).
+4. In **Environment Variables**, add:
+   - `ALLOWED_ORIGINS` = `https://your-frontend-app.vercel.app` (or `*` for open testing)
+5. Click **Deploy Web Service** ➔ Note your backend URL (e.g. `https://your-backend-service.onrender.com`).
 
 ### 2. Deploy Frontend to Vercel (100% Free):
-1. Update `BACKEND_URL` in `frontend/config.js` if your Render URL is different.
-2. Go to **[Vercel.com](https://vercel.com/)** and import your repository.
-3. Set:
+1. Go to **[Vercel.com](https://vercel.com/)** and import your repository.
+2. Set:
    - **Root Directory:** `frontend`
    - **Framework Preset:** `Other`
-4. Click **Deploy** — Vercel will serve the static frontend globally!
+3. In **Project Settings ➔ Environment Variables**, add:
+   - `BACKEND_URL` = `https://your-backend-service.onrender.com`
+4. Click **Deploy** — Vercel will run `node scripts/generate-config.js` (configured in `vercel.json`) to inject your `BACKEND_URL` at build time!
 
 ---
 
