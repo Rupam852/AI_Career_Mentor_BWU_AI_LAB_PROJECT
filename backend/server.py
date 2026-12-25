@@ -200,7 +200,11 @@ class CareerRecRequest(BaseModel):
 # =============================================================================
 # API ROUTES
 # =============================================================================
-@app.get("/api/health")
+@app.api_route("/ping", methods=["GET", "HEAD"])
+def ping():
+    return {"ok": True}
+
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     if not _engine_ready.is_set():
         return {
@@ -370,7 +374,7 @@ def predict_career_recommendations(req: CareerRecRequest):
 # =============================================================================
 # ROOT HEALTH / INFO ROUTE
 # =============================================================================
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def root():
     loaded = len(engine.models) if engine is not None else 0
     return {
