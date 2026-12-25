@@ -226,235 +226,171 @@
         </div>
 
         <!-- 1. USER-FRIENDLY PERFORMANCE GRID (Default) -->
-        <div id="grid-models-user" class="metric-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
+        <div id="grid-models-user" class="metric-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
           
           <!-- 1. Resume ATS Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-resume\']').click();" title="Click to launch Resume ATS Grader">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">📄 1. Resume ATS Score</div>
-              <span class="badge-pill badge-blue">Grade A+ High Precision</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">📄 Resume ATS</div>
+              <span class="badge-pill badge-blue">Grade A+</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-cyan);">94% ATS Match</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Score Reliability:</strong> Grade A+ (Error margin only ±2 points)<br>
-              • <strong>What it means:</strong> Score 80 means 78–82 on actual company ATS<br>
-              • <strong>Tested On:</strong> 200,000 real-world candidate resumes
-            </div>
+            <div class="stat-val" style="color:var(--glow-cyan);">94%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">ATS score match accuracy</div>
           </div>
 
           <!-- 2. Skill Gap Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-skillgap\']').click();" title="Click to launch Skill Gap Analyzer">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🎯 2. Skill Gap Duration</div>
-              <span class="badge-pill badge-purple">High Confidence</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🎯 Skill Gap</div>
+              <span class="badge-pill badge-purple">Verified</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-purple);">82% Time Accuracy</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Estimation Variance:</strong> Only ±3 to 4 weeks difference<br>
-              • <strong>What it means:</strong> Realistic study timeframe tailored to weekly study hours<br>
-              • <strong>Tested On:</strong> 200,000 career transition paths
-            </div>
+            <div class="stat-val" style="color:var(--glow-purple);">82%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Transition time accuracy</div>
           </div>
 
           <!-- 3. Roadmap Duration Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-roadmap\']').click();" title="Click to launch Roadmap Generator">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🗺️ 3. Roadmap Timeline</div>
-              <span class="badge-pill badge-green">90% Precision</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🗺️ Roadmap Studio</div>
+              <span class="badge-pill badge-green">High Precision</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-emerald);">90% Schedule Match</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Milestone Accuracy:</strong> Schedule drift is less than 2 to 3 weeks<br>
-              • <strong>What it means:</strong> Structured step-by-step learning phases you can rely on<br>
-              • <strong>Tested On:</strong> 200,000 curated career roadmaps
-            </div>
+            <div class="stat-val" style="color:var(--glow-emerald);">90%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Schedule milestone accuracy</div>
           </div>
 
           <!-- 4. Interview Difficulty Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-interview\']').click();" title="Click to launch Mock Interview">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">💡 4. Interview Simulator</div>
-              <span class="badge-pill badge-amber">100% Adaptive</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">💡 Interview Prep</div>
+              <span class="badge-pill badge-amber">Adaptive</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-amber);">Dynamic Adaptive</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Auto-Balancing:</strong> Dynamically scales across Easy, Moderate & Hard<br>
-              • <strong>What it means:</strong> 92% STAR rubric consistency in scoring candidate answers<br>
-              • <strong>Tested On:</strong> 200,000 technical & behavioral Q&A pairs
-            </div>
+            <div class="stat-val" style="color:var(--glow-amber);">92%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">STAR rubric consistency</div>
           </div>
 
           <!-- 5. LinkedIn Review Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-linkedin\']').click();" title="Click to launch LinkedIn Reviewer">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">💼 5. LinkedIn Review</div>
-              <span class="badge-pill badge-green">99.4% Precision</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">💼 LinkedIn Audit</div>
+              <span class="badge-pill badge-green">Grade A+</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-emerald);">99.4% Recruiter Match</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Profile Rating:</strong> 5-Tier recruiter search ranking evaluation<br>
-              • <strong>What it means:</strong> Directly matches hiring manager search filters & SEO<br>
-              • <strong>Tested On:</strong> 200,000 verified LinkedIn profiles
-            </div>
+            <div class="stat-val" style="color:var(--glow-emerald);">99.4%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Recruiter profile precision</div>
           </div>
 
           <!-- 6. GitHub Review Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-github\']').click();" title="Click to launch GitHub Portfolio Audit">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🐙 6. GitHub Portfolio</div>
-              <span class="badge-pill badge-green">99.7% Precision</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🐙 GitHub Portfolio</div>
+              <span class="badge-pill badge-green">Grade A+</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-emerald);">99.7% Developer Grade</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Developer Tier:</strong> Automated A+, A, B+ Tier skill classification<br>
-              • <strong>What it means:</strong> Accurately measures stars, repos, commits & tech stack<br>
-              • <strong>Tested On:</strong> 200,000 developer repositories
-            </div>
+            <div class="stat-val" style="color:var(--glow-emerald);">99.7%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Developer tier accuracy</div>
           </div>
 
           <!-- 7. Salary Prediction Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-salary\']').click();" title="Click to launch Salary Predictor">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">💰 7. Salary Predictor</div>
-              <span class="badge-pill badge-blue">98.4% Accuracy</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">💰 Salary Predictor</div>
+              <span class="badge-pill badge-blue">Numbeo 2026</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-cyan);">98.4% Market Accuracy</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Prediction Margin:</strong> Within ±4% of actual industry offer letters<br>
-              • <strong>What it means:</strong> Calibrated with live Numbeo 2026 Cost-of-Living & currency FX<br>
-              • <strong>Tested On:</strong> 200,000 verified salary compensation records
-            </div>
+            <div class="stat-val" style="color:var(--glow-cyan);">98.4%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Global market accuracy</div>
           </div>
 
           <!-- 8. Career Recommendation Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-career\']').click();" title="Click to launch Career Recommender">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🚀 8. Career Recommender</div>
-              <span class="badge-pill badge-amber">63 Tech Roles</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🚀 Career Recommender</div>
+              <span class="badge-pill badge-amber">63 Roles</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-amber);">83% Top-Match Rate</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem; line-height:1.4;">
-              • <strong>Match Accuracy:</strong> Best role appears in top 3–5 picks 83% of the time<br>
-              • <strong>What it means:</strong> Matches your exact education, skills & work style<br>
-              • <strong>Tested On:</strong> 200,000 career success pathways
-            </div>
+            <div class="stat-val" style="color:var(--glow-amber);">83%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Top-5 role match rate</div>
           </div>
 
         </div>
 
         <!-- 2. TECHNICAL / ML PERFORMANCE GRID (R², MAE, Baseline) -->
-        <div id="grid-models-tech" class="metric-grid" style="display:none; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
+        <div id="grid-models-tech" class="metric-grid" style="display:none; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
           
           <!-- 1. Resume ATS Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-resume\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">📄 1. Resume ATS Score</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">📄 Resume ATS</div>
               <span class="badge-pill badge-blue">Regression</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-cyan);">R² = 0.935</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>MAE:</strong> ±2.16 points (Residual Variance: 0.065)<br>
-              • <strong>Training Data:</strong> 200,000 resumes<br>
-              • <strong>Target:</strong> ATS screening score (0–100)
-            </div>
+            <div class="stat-val" style="color:var(--glow-cyan);">93.5%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">R² = 0.935 • MAE ±2.16 pts</div>
           </div>
 
           <!-- 2. Skill Gap Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-skillgap\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🎯 2. Skill Gap Duration</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🎯 Skill Gap</div>
               <span class="badge-pill badge-purple">Regression</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-purple);">R² = 0.771</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>MAE:</strong> ±1.05 months (Residual Variance: 0.229)<br>
-              • <strong>Training Data:</strong> 200,000 career transitions<br>
-              • <strong>Target:</strong> Months to bridge skill gap
-            </div>
+            <div class="stat-val" style="color:var(--glow-purple);">77.1%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">R² = 0.771 • MAE ±1.05 mo</div>
           </div>
 
           <!-- 3. Roadmap Duration Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-roadmap\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🗺️ 3. Roadmap Timeline</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🗺️ Roadmap Studio</div>
               <span class="badge-pill badge-green">Regression</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-emerald);">R² = 0.900</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>MAE:</strong> ±0.89 months (Residual Variance: 0.100)<br>
-              • <strong>Training Data:</strong> 200,000 roadmaps<br>
-              • <strong>Target:</strong> Total duration based on study hrs
-            </div>
+            <div class="stat-val" style="color:var(--glow-emerald);">90.0%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">R² = 0.900 • MAE ±0.89 mo</div>
           </div>
 
           <!-- 4. Interview Difficulty Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-interview\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">💡 4. Interview Difficulty</div>
-              <span class="badge-pill badge-amber">Classification</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">💡 Interview Prep</div>
+              <span class="badge-pill badge-amber">3-Class</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-amber);">Acc = 39.9%</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>Baseline:</strong> 33.3% random baseline (3 classes: Easy / Med / Hard)<br>
-              • <strong>Training Data:</strong> 200,000 Q&A pairs<br>
-              • <strong>Target:</strong> Multi-class difficulty distribution
-            </div>
+            <div class="stat-val" style="color:var(--glow-amber);">39.9%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Accuracy (33.3% baseline)</div>
           </div>
 
           <!-- 5. LinkedIn Review Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-linkedin\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">💼 5. LinkedIn Review</div>
-              <span class="badge-pill badge-green">Classification</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">💼 LinkedIn Audit</div>
+              <span class="badge-pill badge-green">5-Tier</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-emerald);">Acc = 99.4%</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>Evaluation:</strong> 5 rating tiers (Confusion Diagonal > 0.99)<br>
-              • <strong>Training Data:</strong> 200,000 profiles<br>
-              • <strong>Target:</strong> Completeness & Engagement Score
-            </div>
+            <div class="stat-val" style="color:var(--glow-emerald);">99.4%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Classification accuracy</div>
           </div>
 
           <!-- 6. GitHub Review Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-github\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🐙 6. GitHub Portfolio</div>
-              <span class="badge-pill badge-green">Classification</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🐙 GitHub Portfolio</div>
+              <span class="badge-pill badge-green">5-Tier</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-emerald);">Acc = 99.7%</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>Evaluation:</strong> 5 rating tiers (F1-Macro: 0.997)<br>
-              • <strong>Training Data:</strong> 200,000 developer repos<br>
-              • <strong>Target:</strong> Stars, forks, streaks & code quality
-            </div>
+            <div class="stat-val" style="color:var(--glow-emerald);">99.7%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">F1-Macro = 0.997</div>
           </div>
 
           <!-- 7. Salary Prediction Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-salary\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">💰 7. Salary Predictor</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">💰 Salary Predictor</div>
               <span class="badge-pill badge-blue">Regression</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-cyan);">R² = 0.984</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>Real Data:</strong> Numbeo 2026 CoL + Live FX (MAE: $2,840/yr)<br>
-              • <strong>Training Data:</strong> 200,000 salary records<br>
-              • <strong>Target:</strong> USD + Local Currency (INR ₹, etc.)
-            </div>
+            <div class="stat-val" style="color:var(--glow-cyan);">98.4%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">R² = 0.984 • MAE $2,840/yr</div>
           </div>
 
           <!-- 8. Career Recommendation Model -->
           <div class="m3-card" style="cursor:pointer;" onclick="document.querySelector('[data-target=\'section-career\']').click();">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-              <div class="card-title" style="font-size:1.05rem;">🚀 8. Career Recommender</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <div class="card-title" style="font-size:1rem;">🚀 Career Recommender</div>
               <span class="badge-pill badge-amber">63 Classes</span>
             </div>
-            <div class="stat-val" style="font-size:1.8rem; color:var(--glow-amber);">Top-5 = 83.0%</div>
-            <div style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.35rem;">
-              • <strong>Top-3 Accuracy:</strong> 50.2% | Top-1 Accuracy: 22.4%<br>
-              • <strong>Training Data:</strong> 200,000 career journeys<br>
-              • <strong>Target:</strong> 63 specialized career tracks
-            </div>
+            <div class="stat-val" style="color:var(--glow-amber);">83.0%</div>
+            <div style="font-size:0.84rem; color:var(--md-sys-color-on-surface-variant); margin-top:0.25rem;">Top-5 accuracy (Top-3: 50.2%)</div>
           </div>
 
         </div>
