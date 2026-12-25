@@ -175,6 +175,9 @@ class GitHubRequest(BaseModel):
 class GitHubFetchRequest(BaseModel):
     profile_input: str
 
+class LinkedInFetchRequest(BaseModel):
+    profile_input: str
+
 class SalaryRequest(BaseModel):
     years_experience: float = 4.0
     skills_count: int = 8
@@ -301,6 +304,10 @@ def get_interview_questions(req: InterviewBankRequest):
         limit=req.limit,
         search_query=req.search_query,
     )
+
+@app.post("/api/linkedin/fetch-profile")
+def fetch_linkedin_profile(req: LinkedInFetchRequest):
+    return get_engine().fetch_linkedin_profile(req.profile_input)
 
 @app.post("/api/predict/linkedin")
 def predict_linkedin(req: LinkedInRequest):

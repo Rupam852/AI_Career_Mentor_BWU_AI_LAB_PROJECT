@@ -353,6 +353,73 @@ function initForms() {
         if (res) renderLinkedInResult(res);
     });
 
+    // 5b. LinkedIn Auto-Fetch from URL/Username
+    document.getElementById("btn-li-autofetch")?.addEventListener("click", async () => {
+        const input = document.getElementById("li-url-input")?.value?.trim();
+        const statusEl = document.getElementById("li-fetch-status");
+        const btn = document.getElementById("btn-li-autofetch");
+        const previewCard = document.getElementById("li-user-preview");
+
+        if (!input) {
+            if (statusEl) {
+                statusEl.style.display = "block";
+                statusEl.style.color = "#f87171";
+                statusEl.innerHTML = "⚠️ Please enter a LinkedIn Profile URL or Username.";
+            }
+            return;
+        }
+
+        if (statusEl) {
+            statusEl.style.display = "block";
+            statusEl.style.color = "var(--glow-cyan)";
+            statusEl.innerHTML = '<span class="material-symbols-outlined" style="vertical-align:middle; animation:spin 1s linear infinite;">sync</span> Fetching public LinkedIn metadata...';
+        }
+        if (btn) btn.disabled = true;
+
+        const res = await apiPost("/api/linkedin/fetch-profile", { profile_input: input });
+        if (btn) btn.disabled = false;
+
+        if (!res || res.error) {
+            if (previewCard) previewCard.classList.remove("active");
+            if (statusEl) {
+                statusEl.style.display = "block";
+                statusEl.style.color = "#fbbf24";
+                statusEl.innerHTML = `⚠️ ${res?.error || "LinkedIn Auth Wall blocked live fetch. Please enter your metrics manually below."}`;
+            }
+            return;
+        }
+
+        const m = res.metrics || {};
+        if (m.summary_word_count !== undefined) document.getElementById("li-words").value = m.summary_word_count;
+        if (m.profile_completeness_score !== undefined) document.getElementById("li-comp").value = m.profile_completeness_score;
+        if (m.has_profile_photo !== undefined) document.getElementById("li-photo").checked = !!m.has_profile_photo;
+
+        if (previewCard) {
+            previewCard.innerHTML = `
+                <div class="gh-profile-header">
+                    <div class="gh-profile-userinfo">
+                        ${res.avatar_url ? `<img src="${res.avatar_url}" alt="${res.display_name}" class="gh-avatar">` : `<div class="gh-avatar" style="display:flex;align-items:center;justify-content:center;background:rgba(56,189,248,0.15);"><span class="material-symbols-outlined">person</span></div>`}
+                        <div>
+                            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                                <strong style="font-size:1.1rem;">${res.display_name}</strong>
+                                <span class="badge-pill badge-blue">@${res.handle}</span>
+                            </div>
+                            <p style="margin:4px 0 0; font-size:0.85rem; color:var(--md-sys-color-on-surface-variant);">${res.headline}</p>
+                        </div>
+                    </div>
+                    <a href="${res.html_url}" target="_blank" rel="noopener noreferrer" class="m3-btn" style="text-decoration:none; width:auto;">Open on LinkedIn</a>
+                </div>
+            `;
+            previewCard.classList.add("active");
+        }
+
+        if (statusEl) {
+            statusEl.style.display = "block";
+            statusEl.style.color = "var(--glow-emerald)";
+            statusEl.innerHTML = `✅ Fetched public metadata for <strong>${res.display_name}</strong> and pre-filled fields! Select Industry & Target Job Title below, then click Audit Profile.`;
+        }
+    });
+
     // 6. GitHub Auto-Fetch from URL/Username
     document.getElementById("btn-gh-autofetch")?.addEventListener("click", async () => {
         const input = document.getElementById("gh-url-input")?.value?.trim();

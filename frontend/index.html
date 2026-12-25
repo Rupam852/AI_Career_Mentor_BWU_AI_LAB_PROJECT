@@ -874,6 +874,29 @@
           <h1>💼 LinkedIn Profile Reviewer</h1>
           <p>Audit profile setup, connections, and engagement metrics to evaluate profile quality.</p>
         </div>
+
+        <!-- Live LinkedIn Public Metadata Auto-Fetch Card -->
+        <div class="m3-card" style="margin-bottom: 1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.75rem;">
+            <div class="card-title" style="font-size: 1.1rem; display:flex; align-items:center; gap:0.5rem;">
+              <span class="material-symbols-outlined" style="color:var(--glow-cyan);">travel_explore</span>
+              Auto-Fetch via LinkedIn Profile URL or Username
+            </div>
+            <span class="badge-pill badge-blue">Public Meta Sync</span>
+          </div>
+          <p style="color: var(--md-sys-color-on-surface-variant); font-size: 0.9rem; margin-bottom: 1rem;">
+            Paste your LinkedIn Profile Link (<code>https://www.linkedin.com/in/username</code>) or username to auto-extract public metadata (name, headline, summary length, photo) when publicly visible.
+          </p>
+          <div style="display:flex; gap: 0.75rem; flex-wrap: wrap;">
+            <input type="text" id="li-url-input" class="m3-input" style="flex:1; min-width:260px;" placeholder="https://www.linkedin.com/in/username or username">
+            <button type="button" id="btn-li-autofetch" class="m3-btn" style="padding: 0.75rem 1.6rem; min-width: 200px;">
+              <span class="material-symbols-outlined">sync</span> Fetch & Auto-Fill
+            </button>
+          </div>
+          <div id="li-fetch-status" style="margin-top: 0.75rem; font-size: 0.88rem; display:none;"></div>
+          <div id="li-user-preview" class="gh-profile-card"></div>
+        </div>
+
         <form id="form-linkedin" class="m3-card">
           <div class="form-grid">
             <div class="m3-field"><label class="m3-label">Industry</label><select id="linkedin-industry" class="m3-select"></select></div>

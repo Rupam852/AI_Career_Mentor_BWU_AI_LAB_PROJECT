@@ -628,6 +628,83 @@ class CareerMentorEngine:
         }
 
     # =========================================================================
+    # LinkedIn Public Metadata Fetcher
+    # =========================================================================
+    def fetch_linkedin_profile(self, profile_input: str) -> dict:
+        """
+        Fetches public OpenGraph metadata (Name, Headline, Summary, Avatar)
+        from a LinkedIn profile URL or handle, and maps fields for the LinkedIn ML form.
+        """
+        import urllib.request
+        import urllib.error
+        import html as html_lib
+        import re
+
+        cleaned = profile_input.strip().rstrip("/")
+        if "linkedin.com/in/" in cleaned:
+            handle = cleaned.split("linkedin.com/in/")[-1].split("/")[0].split("?")[0]
+        elif "/" in cleaned:
+            handle = cleaned.split("/")[-1].split("?")[0]
+        else:
+            handle = cleaned.lstrip("@")
+        handle = handle.strip()
+
+        if not handle:
+            return {"error": "Please provide a valid LinkedIn profile URL or username."}
+
+        profile_url = f"https://www.linkedin.com/in/{handle}/"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        }
+
+        try:
+            req = urllib.request.Request(profile_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                raw_html = resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return {"error": f"LinkedIn profile '{handle}' was not found."}
+            return {"error": f"LinkedIn Auth Wall blocked live fetch (HTTP {e.code}). Please enter your metrics manually below."}
+        except Exception as e:
+            return {"error": f"Could not reach LinkedIn: {str(e)}"}
+
+        def _meta(prop_name):
+            m = re.search(rf'<meta[^>]+(?:property|name)=["\']{prop_name}["\'][^>]+content=["\']([^"\']*)["\']', raw_html, re.I)
+            if not m:
+                m = re.search(rf'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']{prop_name}["\']', raw_html, re.I)
+            return html_lib.unescape(m.group(1).strip()) if m else ""
+
+        title_val = _meta("og:title") or _meta("title")
+        desc_val = _meta("og:description") or _meta("description")
+        img_val = _meta("og:image")
+
+        if not title_val or "sign in" in title_val.lower() or "join linkedin" in title_val.lower():
+            return {"error": "LinkedIn Auth Wall protected this profile. Please enter your metrics manually below."}
+
+        parts = title_val.split(" - ")
+        display_name = parts[0].replace(" | LinkedIn", "").strip() or handle
+        headline = parts[1].replace(" | LinkedIn", "").replace("LinkedIn", "").strip() if len(parts) > 1 else ""
+        summary_words = len(desc_val.split()) if desc_val else 40
+        has_photo = bool(img_val and "static.licdn.com" not in img_val.lower())
+
+        return {
+            "success": True,
+            "handle": handle,
+            "display_name": display_name,
+            "headline": headline or "LinkedIn Professional",
+            "summary": desc_val,
+            "avatar_url": img_val if has_photo else "",
+            "html_url": profile_url,
+            "metrics": {
+                "has_profile_photo": has_photo,
+                "summary_word_count": max(20, min(500, summary_words)),
+                "profile_completeness_score": 85.0 if (has_photo and desc_val) else 65.0,
+            },
+        }
+
+    # =========================================================================
     # GitHub Real-time API Fetcher
     # =========================================================================
     def fetch_github_profile(self, profile_input: str) -> dict:
