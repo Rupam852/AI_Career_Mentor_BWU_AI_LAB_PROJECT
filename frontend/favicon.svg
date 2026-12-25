@@ -1,15 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#2563eb" />
+    <linearGradient id="acmGrad" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#38bdf8" />
     </linearGradient>
   </defs>
-  <g stroke="url(#brainGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <line x1="32" y1="12" x2="32" y2="52" />
-    <path d="M 32 14 C 24 10 16 16 16 23 C 10 24 10 32 15 35 C 10 39 12 47 18 48 C 24 49 28 45 32 50" />
-    <path d="M 32 24 C 23 23 20 29 25 33 C 20 37 24 43 32 40" />
-    <path d="M 32 14 C 40 10 48 16 48 23 C 54 24 54 32 49 35 C 54 39 52 47 46 48 C 40 49 36 45 32 50" />
-    <path d="M 32 24 C 41 23 44 29 39 33 C 44 37 40 43 32 40" />
-  </g>
+
+  <!-- Clean Hexagon Frame -->
+  <path
+    d="M32 7L53.65 19.5V44.5L32 57L10.35 44.5V19.5L32 7Z"
+    stroke="url(#acmGrad)"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Ascending Neural Career Trajectory -->
+  <path
+    d="M21 41L31.5 32.5L42 21"
+    stroke="url(#acmGrad)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Upward Trajectory Arrow Tip -->
+  <path
+    d="M34.5 21H42V28.5"
+    stroke="url(#acmGrad)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Neural Nodes -->
+  <circle cx="21" cy="41" r="4.2" fill="#2563eb" />
+  <circle cx="31.5" cy="32.5" r="4.2" fill="#0ea5e9" />
+  <circle cx="42" cy="21" r="4.2" fill="#38bdf8" />
 </svg>
