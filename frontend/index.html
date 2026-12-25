@@ -89,10 +89,9 @@
         </div>
       </div>
       <div class="top-status">
-        <!-- Light & Dark Mode Toggle -->
+        <!-- Light & Dark Mode Icon Toggle -->
         <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" title="Toggle Light & Dark Mode">
           <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
-          <span class="theme-text" id="theme-text">Dark Mode</span>
         </button>
         <span class="status-badge" id="nav-server-status" onclick="openServerModal()" style="cursor:pointer;" title="Click to view backend server status">
           <span class="status-dot" id="nav-status-dot"></span> <span class="status-text" id="nav-status-text">8/8 ML Models Online</span>
@@ -1261,9 +1260,9 @@ function toggleTheme() {
 
 function updateThemeUI(isLight) {
   const icon = document.getElementById('theme-icon');
-  const text = document.getElementById('theme-text');
+  const btn = document.getElementById('theme-toggle-btn');
   if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
-  if (text) text.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+  if (btn) btn.title = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
 }
 
 // Initialize theme on load: Default to Light Mode unless user explicitly saved 'dark'

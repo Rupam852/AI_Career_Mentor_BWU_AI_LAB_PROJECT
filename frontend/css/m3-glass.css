@@ -2229,6 +2229,14 @@ body.light-mode :where(a, button, input, select, textarea, summary, [tabindex]):
   min-height: 44px;
 }
 
+.theme-toggle-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+
 /* 5. Legacy WebKit Scrollbar Fallback */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
