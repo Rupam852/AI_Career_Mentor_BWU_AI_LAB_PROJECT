@@ -127,8 +127,14 @@ h1, h2, h3, h4, h5, h6,
 
 .badge-pill {
   font-family: var(--font-heading) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.01em;
+  font-weight: 600 !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.22rem 0.6rem !important;
+  border-radius: 999px;
+  line-height: 1.2;
 }
 
 p, span, div, li, td, th, input, select, textarea, label {
