@@ -63,6 +63,13 @@
 
   accent-color: var(--md-sys-color-primary);
   scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 /* Reset & Global */
@@ -2337,5 +2344,43 @@ body.light-mode :where(a, button, input, select, textarea, summary, [tabindex]):
   padding-bottom: 1rem;
   margin-bottom: 1.25rem;
   border-bottom: 1px solid var(--glass-border);
+}
+
+/* 8. Figma-Style Typography Hierarchy & Readability */
+body {
+  line-height: 1.5;
+  text-align: start;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  line-height: 1.25;
+}
+
+p {
+  text-wrap: pretty;
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.m3-card,
+.glass-result-card {
+  overflow-wrap: anywhere;
+}
+
+.m3-btn,
+.theme-toggle-btn,
+.scoring-guide-trigger {
+  min-block-size: 44px;
+  height: auto;
+}
+
+.m3-btn-primary {
+  background: linear-gradient(135deg var(--in-oklab), var(--md-sys-color-primary), #60a5fa);
+}
+
+body.light-mode .m3-btn-primary {
+  background: linear-gradient(135deg var(--in-oklab), #2563eb, #3b82f6);
+  color: #ffffff;
 }
 
