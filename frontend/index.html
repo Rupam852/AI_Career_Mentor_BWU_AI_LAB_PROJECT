@@ -447,7 +447,8 @@
             </div>
             <div class="m3-field">
               <label class="m3-label">Education Level</label>
-              <select id="resume-edu" class="m3-select">
+              <select id="resume-edu" class="m3-select" required>
+                <option value="" disabled selected>Select Education Level</option>
                 <option value="Bachelor's Degree">Bachelor's Degree</option>
                 <option value="Master's Degree">Master's Degree</option>
                 <option value="PhD">PhD</option>
@@ -470,7 +471,8 @@
             </div>
             <div class="m3-field">
               <label class="m3-label">Initial Assessment Quality</label>
-              <select id="resume-rating" class="m3-select">
+              <select id="resume-rating" class="m3-select" required>
+                <option value="" disabled selected>Select Self-Assessment Rating</option>
                 <option value="Good">Good</option>
                 <option value="Excellent">Excellent</option>
                 <option value="Average">Average</option>
@@ -573,9 +575,10 @@
             </div>
             <div class="m3-field">
               <label class="m3-label">Learning Pace / Priority</label>
-              <select id="skillgap-priority" class="m3-select">
+              <select id="skillgap-priority" class="m3-select" required>
+                <option value="" disabled selected>Select Learning Pace</option>
                 <option value="High">Aggressive / High (Fast-Track Prep)</option>
-                <option value="Medium" selected>Balanced / Medium (Standard Progression)</option>
+                <option value="Medium">Balanced / Medium (Standard Progression)</option>
                 <option value="Low">Self-Paced / Low (Part-Time Learning)</option>
               </select>
             </div>
@@ -676,7 +679,8 @@
             </div>
             <div class="m3-field">
               <label class="m3-label">Target Difficulty</label>
-              <select id="roadmap-diff" class="m3-select">
+              <select id="roadmap-diff" class="m3-select" required>
+                <option value="" disabled selected>Select Target Difficulty</option>
                 <option value="Moderate">Moderate</option>
                 <option value="Challenging">Challenging</option>
                 <option value="Hard">Hard</option>
@@ -1046,10 +1050,10 @@
             <div class="m3-field"><label class="m3-label">Skills Count</label><input type="number" id="sal-skills" class="m3-input" placeholder="8" min="1" max="30"></div>
             <div class="m3-field"><label class="m3-label">Professional Certifications</label><input type="number" id="sal-certs" class="m3-input" placeholder="2" min="0" max="10"></div>
             <div class="m3-field"><label class="m3-label">Country of Employment</label><select id="salary-country" class="m3-select"></select></div>
-            <div class="m3-field"><label class="m3-label">Education Level</label><select id="salary-edu" class="m3-select"><option value="Bachelor's Degree">Bachelor's Degree</option><option value="Master's Degree">Master's Degree</option><option value="PhD">PhD</option><option value="High School">High School</option></select></div>
+            <div class="m3-field"><label class="m3-label">Education Level</label><select id="salary-edu" class="m3-select" required><option value="" disabled selected>Select Education Level</option><option value="Bachelor's Degree">Bachelor's Degree</option><option value="Master's Degree">Master's Degree</option><option value="PhD">PhD</option><option value="High School">High School</option></select></div>
             <div class="m3-field"><label class="m3-label">Degree Field</label><select id="salary-degree" class="m3-select"></select></div>
             <div class="m3-field"><label class="m3-label">Company Size</label><select id="salary-company-size" class="m3-select"></select></div>
-            <div class="m3-field"><label class="m3-label">Work Arrangement</label><select id="salary-work-type" class="m3-select"><option value="Hybrid">Hybrid</option><option value="Remote">Remote</option><option value="On-site">On-site</option></select></div>
+            <div class="m3-field"><label class="m3-label">Work Arrangement</label><select id="salary-work-type" class="m3-select" required><option value="" disabled selected>Select Work Arrangement</option><option value="Hybrid">Hybrid</option><option value="Remote">Remote</option><option value="On-site">On-site</option></select></div>
           </div>
           <button type="submit" class="m3-btn"><span class="material-symbols-outlined">currency_exchange</span> Predict Global & Local Salary</button>
         </form>
@@ -1112,7 +1116,8 @@
             </div>
             <div class="m3-field">
               <label class="m3-label">Education Level</label>
-              <select id="career-edu" class="m3-select">
+              <select id="career-edu" class="m3-select" required>
+                <option value="" disabled selected>Select Education Level</option>
                 <option value="Bachelor's Degree">Bachelor's Degree</option>
                 <option value="Master's Degree">Master's Degree</option>
                 <option value="Associate Degree">Associate Degree</option>

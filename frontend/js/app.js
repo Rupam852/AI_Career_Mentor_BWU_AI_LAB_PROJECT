@@ -125,8 +125,8 @@ async function loadMappings() {
         populateSelect("roadmap-curr-role", data.categories["03_roadmap"]?.current_role);
         populateSelect("roadmap-target-role", data.categories["03_roadmap"]?.target_role);
 
-        populateSelect("interview-industry", data.categories["04_interview"]?.industry, "Technology");
-        populateSelect("interview-job-title", data.categories["04_interview"]?.job_title, "Full Stack Developer");
+        populateSelect("interview-industry", data.categories["04_interview"]?.industry);
+        populateSelect("interview-job-title", data.categories["04_interview"]?.job_title);
 
         populateSelect("linkedin-industry", data.categories["05_linkedin"]?.industry);
         populateSelect("linkedin-job-title", data.categories["05_linkedin"]?.current_job_title);
@@ -136,7 +136,7 @@ async function loadMappings() {
         populateSelect("salary-industry", data.categories["07_salary"]?.industry);
         populateSelect("salary-job-title", data.categories["07_salary"]?.job_title);
         populateSelect("salary-degree", data.categories["07_salary"]?.degree_field);
-        populateSelect("salary-country", data.countries, "India");
+        populateSelect("salary-country", data.countries);
         populateSelect("salary-company-size", data.categories["07_salary"]?.company_size);
 
         populateSelect("career-work-style", data.categories["08_career"]?.work_style);
@@ -151,7 +151,19 @@ async function loadMappings() {
 function populateSelect(elemId, items, defaultVal = null) {
     const sel = document.getElementById(elemId);
     if (!sel || !items) return;
+    const labelEl = sel.closest(".m3-field")?.querySelector(".m3-label");
+    const labelName = labelEl ? labelEl.textContent.replace(/[*()]/g, "").trim() : "Option";
+
     sel.innerHTML = "";
+
+    const placeholderOpt = document.createElement("option");
+    placeholderOpt.value = "";
+    placeholderOpt.textContent = `Select ${labelName}`;
+    placeholderOpt.disabled = true;
+    placeholderOpt.selected = !defaultVal;
+    sel.appendChild(placeholderOpt);
+    sel.required = true;
+
     items.forEach(item => {
         const opt = document.createElement("option");
         opt.value = item;
