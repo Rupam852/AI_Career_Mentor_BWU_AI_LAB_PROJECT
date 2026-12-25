@@ -198,10 +198,12 @@ p, span, div, li, td, th, input, select, textarea, label {
 }
 
 .brand-icon {
-  font-size: 2rem;
-  color: var(--md-sys-color-primary);
-  background: rgba(168, 200, 255, 0.12);
-  padding: 0.5rem;
+  width: 38px;
+  height: 38px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: rgba(168, 200, 255, 0.1);
+  padding: 0.35rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--glass-border);
   flex-shrink: 0;
