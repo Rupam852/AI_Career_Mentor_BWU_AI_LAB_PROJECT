@@ -973,40 +973,28 @@ async function startServerVerification() {
     }
 
     if (isAlreadyAwake) {
-        // CASE B: Backend is ALREADY awake and ready!
+        // Backend is awake: update badge and load mappings silently (no auto-popup)
         isBackendOnline = true;
         if (navDot) navDot.classList.remove('waking');
         if (navText) navText.textContent = '8/8 ML Models Online';
 
-        // Load dropdown mappings immediately in background
         loadMappings();
 
-        // Show the ready popup modal so user gets instant confirmation and can click OK or (X) close
-        if (modal && loadingState && readyState) {
+        if (loadingState && readyState) {
             loadingState.style.display = 'none';
             readyState.style.display = 'block';
-
-            const readyTitle = document.getElementById('server-ready-title');
-            const readyDesc = document.getElementById('server-ready-desc');
-            if (readyTitle) readyTitle.textContent = "AI Backend Server Ready! 🎉";
-            if (readyDesc) readyDesc.textContent = "Connected to AI inference server. All 8 machine learning models, Numbeo 2026 economic data, and prediction pipelines are active and ready to use.";
-
-            modal.style.display = 'flex';
         }
     } else {
-        // CASE A: Backend is sleeping or starting up!
+        // Backend is waking/loading: update badge and poll silently in background
         isBackendOnline = false;
         if (navDot) navDot.classList.add('waking');
         if (navText) navText.textContent = 'Waking up AI backend...';
 
-        // Immediately show the waking up modal with spinner
-        if (modal && loadingState && readyState) {
+        if (loadingState && readyState) {
             loadingState.style.display = 'block';
             readyState.style.display = 'none';
-            modal.style.display = 'flex';
         }
 
-        // Begin active polling loop every 2.5s until server wakes up
         performServerPingLoop();
     }
 }
@@ -1077,10 +1065,6 @@ function handleServerBecameReady() {
     if (loadingState && readyState) {
         loadingState.style.display = 'none';
         readyState.style.display = 'block';
-    }
-
-    if (modal) {
-        modal.style.display = 'flex';
     }
 }
 
