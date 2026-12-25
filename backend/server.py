@@ -7,6 +7,8 @@ and hosting the Material 3 + Glassmorphic Web Application.
 
 import os
 import sys
+import threading
+from contextlib import asynccontextmanager
 from typing import List, Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,10 +22,42 @@ if BASE_DIR not in sys.path:
 from mentor_engine import CareerMentorEngine
 from country_data import COUNTRY_ECONOMIC_DATA, EXCHANGE_RATE_TO_USD, CURRENCY_SYMBOL
 
+engine: Optional[CareerMentorEngine] = None
+_engine_ready = threading.Event()
+_engine_error: Optional[str] = None
+
+
+def _load_engine_background():
+    global engine, _engine_error
+    try:
+        print("[Startup] Loading 8 ML models in background...", flush=True)
+        engine = CareerMentorEngine.get_instance()
+        print(f"[Startup] Loaded {len(engine.models)}/8 ML models.", flush=True)
+    except Exception as exc:
+        _engine_error = str(exc)
+        print(f"[Startup] Error loading models: {exc}", flush=True)
+    finally:
+        _engine_ready.set()
+
+
+def get_engine() -> CareerMentorEngine:
+    _engine_ready.wait()
+    if _engine_error or engine is None:
+        raise HTTPException(status_code=503, detail=f"Model engine failed to load: {_engine_error}")
+    return engine
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    threading.Thread(target=_load_engine_background, daemon=True).start()
+    yield
+
+
 app = FastAPI(
     title="AI Career Mentor Intelligence Suite API",
     description="Material 3 + Glassmorphism AI Career Suite powered by 8 ML Models",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 # Enable CORS (supports Vercel frontend -> Render backend)
@@ -44,7 +78,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-engine = CareerMentorEngine.get_instance()
+# Model engine loads asynchronously in lifespan so Render port binding is instant
 
 # =============================================================================
 # PYDANTIC REQUEST MODELS
@@ -162,6 +196,19 @@ class CareerRecRequest(BaseModel):
 # =============================================================================
 @app.get("/api/health")
 def health():
+    if not _engine_ready.is_set():
+        return {
+            "status": "loading",
+            "models_loaded": 0,
+            "total_expected": 8,
+        }
+    if _engine_error or engine is None:
+        return {
+            "status": "error",
+            "models_loaded": 0,
+            "total_expected": 8,
+            "detail": _engine_error,
+        }
     return {
         "status": "online",
         "models_loaded": len(engine.models),
@@ -170,8 +217,9 @@ def health():
 
 @app.get("/api/mappings")
 def get_mappings():
+    eng = get_engine()
     return {
-        "categories": engine.mappings,
+        "categories": eng.mappings,
         "countries": list(COUNTRY_ECONOMIC_DATA.keys()),
         "country_economic_data": COUNTRY_ECONOMIC_DATA,
         "currency_symbols": CURRENCY_SYMBOL,
@@ -179,7 +227,7 @@ def get_mappings():
 
 @app.post("/api/predict/resume-ats")
 def predict_resume_ats(req: ResumeATSRequest):
-    return engine.predict_resume_ats(
+    return get_engine().predict_resume_ats(
         age=req.age,
         years_experience=req.years_experience,
         word_count=req.word_count,
@@ -196,7 +244,7 @@ def predict_resume_ats(req: ResumeATSRequest):
 
 @app.post("/api/predict/skillgap")
 def predict_skillgap(req: SkillGapRequest):
-    return engine.predict_skill_gap(
+    return get_engine().predict_skill_gap(
         current_skills=req.current_skills,
         required_skills=req.required_skills,
         skill_gap_count=req.skill_gap_count,
@@ -211,7 +259,7 @@ def predict_skillgap(req: SkillGapRequest):
 
 @app.post("/api/predict/roadmap")
 def predict_roadmap(req: RoadmapRequest):
-    return engine.predict_roadmap_duration(
+    return get_engine().predict_roadmap_duration(
         weekly_hours_commitment=req.weekly_hours_commitment,
         number_of_phases=req.number_of_phases,
         focus_skills=req.focus_skills,
@@ -224,7 +272,7 @@ def predict_roadmap(req: RoadmapRequest):
 
 @app.post("/api/predict/interview")
 def predict_interview(req: InterviewRequest):
-    return engine.predict_interview_difficulty(
+    return get_engine().predict_interview_difficulty(
         ideal_answer_length_words=req.ideal_answer_length_words,
         eval_points_text=req.eval_points,
         question_text=req.question_text,
@@ -235,7 +283,7 @@ def predict_interview(req: InterviewRequest):
 
 @app.post("/api/interview/questions")
 def get_interview_questions(req: InterviewBankRequest):
-    return engine.get_interview_question_bank(
+    return get_engine().get_interview_question_bank(
         job_title=req.job_title,
         industry=req.industry,
         question_type=req.question_type,
@@ -246,7 +294,7 @@ def get_interview_questions(req: InterviewBankRequest):
 
 @app.post("/api/predict/linkedin")
 def predict_linkedin(req: LinkedInRequest):
-    return engine.predict_linkedin_rating(
+    return get_engine().predict_linkedin_rating(
         has_profile_photo=req.has_profile_photo,
         has_banner_image=req.has_banner_image,
         summary_word_count=req.summary_word_count,
@@ -263,7 +311,7 @@ def predict_linkedin(req: LinkedInRequest):
 
 @app.post("/api/predict/github")
 def predict_github(req: GitHubRequest):
-    return engine.predict_github_rating(
+    return get_engine().predict_github_rating(
         public_repos=req.public_repos,
         followers=req.followers,
         following=req.following,
@@ -283,11 +331,11 @@ def predict_github(req: GitHubRequest):
 
 @app.post("/api/github/fetch-profile")
 def fetch_github_profile(req: GitHubFetchRequest):
-    return engine.fetch_github_profile(req.profile_input)
+    return get_engine().fetch_github_profile(req.profile_input)
 
 @app.post("/api/predict/salary")
 def predict_salary(req: SalaryRequest):
-    return engine.predict_salary(
+    return get_engine().predict_salary(
         years_experience=req.years_experience,
         skills_count=req.skills_count,
         certifications_count=req.certifications_count,
@@ -302,7 +350,7 @@ def predict_salary(req: SalaryRequest):
 
 @app.post("/api/predict/career-recommendations")
 def predict_career_recommendations(req: CareerRecRequest):
-    return engine.predict_career_recommendations(
+    return get_engine().predict_career_recommendations(
         years_experience=req.years_experience,
         match_score=req.match_score,
         current_skills_text=req.current_skills,
@@ -318,10 +366,11 @@ def predict_career_recommendations(req: CareerRecRequest):
 # =============================================================================
 @app.get("/")
 def root():
+    loaded = len(engine.models) if engine is not None else 0
     return {
         "service": "AI Career Mentor Intelligence Suite API",
-        "status": "online",
-        "models_loaded": len(engine.models),
+        "status": "online" if _engine_ready.is_set() and engine is not None else "loading",
+        "models_loaded": loaded,
         "total_expected": 8,
         "health": "/api/health",
         "docs": "/docs",
