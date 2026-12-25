@@ -878,13 +878,13 @@ class CareerMentorEngine:
         blocks = re.split(r'<li[^>]*itemprop="owns"', repos_html)[1:]
         for idx, block in enumerate(blocks):
             lang_m = re.search(r'itemprop="programmingLanguage"[^>]*>(.*?)</span>', block, re.S)
-            star_m = re.search(r'/stargazers"[^>]*>.*?([\d.,]+)\s*</a>', block, re.S)
-            fork_m = re.search(r'/forks"[^>]*>.*?([\d.,]+)\s*</a>', block, re.S)
+            star_val = _parse_num(r'(?:/stargazers"[^>]*>|octicon-star.*?</svg>)\s*([\d.,km]+)\s*</(?:a|span)>', block, 0)
+            fork_val = _parse_num(r'(?:/forks"[^>]*>|octicon-repo-forked.*?</svg>)\s*([\d.,km]+)\s*</a>', block, 0)
             is_fork = "Forked from" in block
             repos_data.append({
                 "language": html_lib.unescape(lang_m.group(1).strip()) if lang_m else None,
-                "stargazers_count": int(star_m.group(1).replace(",", "")) if star_m else 0,
-                "forks_count": int(fork_m.group(1).replace(",", "")) if fork_m else 0,
+                "stargazers_count": star_val,
+                "forks_count": fork_val,
                 "fork": is_fork,
                 "size": 50,
             })

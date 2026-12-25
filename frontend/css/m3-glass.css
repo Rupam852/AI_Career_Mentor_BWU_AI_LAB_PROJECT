@@ -2662,3 +2662,7 @@ body.light-mode .kpi-bento-bar:hover {
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
 }
 
+body.light-mode #gh-fetched-banner p {
+  color: #cbd5e1 !important;
+}
+
