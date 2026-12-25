@@ -178,6 +178,7 @@ p, span, div, li, td, th, input, select, textarea, label {
   transition: width var(--trans-normal);
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
@@ -240,6 +241,7 @@ p, span, div, li, td, th, input, select, textarea, label {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
   scrollbar-width: none;
 }
 

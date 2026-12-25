@@ -61,6 +61,21 @@ function initNavigation() {
     menuBtn?.addEventListener("click", () => toggleDrawer());
     backdrop?.addEventListener("click", () => toggleDrawer(false));
 
+    // Prevent mouse wheel on sidebar from scrolling the main page
+    navRail?.addEventListener("wheel", (e) => {
+        const scroller = navRail.querySelector(".nav-items") || navRail;
+        const canScroll = scroller.scrollHeight > scroller.clientHeight;
+        if (!canScroll) {
+            e.preventDefault();
+            return;
+        }
+        const atTop = scroller.scrollTop <= 0 && e.deltaY < 0;
+        const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1 && e.deltaY > 0;
+        if (atTop || atBottom) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+
     navItems.forEach(item => {
         item.addEventListener("click", (e) => {
             e.preventDefault();
