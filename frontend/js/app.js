@@ -7,10 +7,18 @@ let appMappings = {};
 let activeCharts = {};
 
 // Configurable API Base for Vercel Frontend -> Render Backend integration
-const DEFAULT_BACKEND_URL = "https://ai-career-mentor-backend-gfoc.onrender.com";
+const APP_CONFIG = window.APP_CONFIG || {};
+const DEFAULT_BACKEND_URL = APP_CONFIG.BACKEND_URL || "https://ai-career-mentor-backend-gfoc.onrender.com";
+const LOCAL_BACKEND_URL = APP_CONFIG.LOCAL_BACKEND_URL || "http://localhost:8000";
 
-const API_BASE = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
-    ? (localStorage.getItem("FORCE_RENDER_BACKEND") ? DEFAULT_BACKEND_URL : "")
+const isLocalHost = (
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.protocol === "file:"
+);
+
+const API_BASE = isLocalHost
+    ? (localStorage.getItem("FORCE_RENDER_BACKEND") ? DEFAULT_BACKEND_URL : (localStorage.getItem("LOCAL_BACKEND_URL") || LOCAL_BACKEND_URL))
     : (window.RENDER_BACKEND_URL || localStorage.getItem("RENDER_BACKEND_URL") || DEFAULT_BACKEND_URL);
 
 function getApiUrl(endpoint) {

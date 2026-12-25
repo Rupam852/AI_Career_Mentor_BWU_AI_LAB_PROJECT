@@ -7,54 +7,30 @@
 ## 📁 Clean Architecture & Folder Structure
 
 ```
-d:/AI_Career_Mentor/
+d:/AI_Career_Mentor_AI_LAB/
+│
+├── backend/                         # 🌐 FastAPI REST API Backend (Deploy to Render)
+│   ├── server.py                    # FastAPI REST API Server (Port 8000 / $PORT)
+│   ├── mentor_engine.py             # Core Python Inference Engine for all 8 ML Models
+│   ├── country_data.py              # Global Economic Matrix, Currencies & Numbeo 2026 PPP Indices
+│   ├── career_utils.py              # Encoding & Text Utility Helpers
+│   ├── category_mappings.json       # Canonical dropdown lists & role mappings
+│   ├── requirements.txt             # Python Dependencies (FastAPI, Scikit-Learn, Pandas)
+│   ├── Procfile                     # Render Start Command
+│   ├── AI_Career_Mentor_models/     # 8 Trained Machine Learning Model Bundles (.pkl) & Metrics
+│   └── catalogs/                    # Curated Catalogs & Knowledge Bases
+│
+├── frontend/                        # 🎨 Material 3 + Glassmorphism Static Frontend (Deploy to Vercel)
+│   ├── index.html                   # Single-page Web Application
+│   ├── config.js                    # Backend URL configuration (Render URL)
+│   ├── vercel.json                  # Vercel Frontend Deployment Configuration
+│   ├── css/m3-glass.css             # Custom Glassmorphism, Dark Mode, Animations & Mobile Drawer
+│   └── js/app.js                    # REST Client, GitHub Live Auto-Fetch, Dynamic API Connector
 │
 ├── AI_Career_Mentor_datasets/       # 📊 8 Raw Industry Datasets (200,000 Rows Each)
-│   ├── 01_resume_analysis_dataset.csv
-│   ├── 02_skill_gap_analysis_dataset.csv
-│   ├── 03_roadmap_generator_dataset.csv
-│   ├── 04_interview_questions_dataset.csv
-│   ├── 05_linkedin_review_dataset.csv
-│   ├── 06_github_review_dataset.csv
-│   ├── 07_salary_prediction_dataset_enriched.csv
-│   └── 08_career_recommendation_dataset.csv
-│
-├── AI_Career_Mentor_models/         # 🧠 8 Trained Machine Learning Model Bundles (.pkl) & Metrics
-│   ├── 01_resume_ats_model.pkl              (HistGradientBoostingRegressor - ATS & Keyword Match)
-│   ├── 02_skillgap_model.pkl                (HistGradientBoostingRegressor - Transition Timeline)
-│   ├── 03_roadmap_model.pkl                 (HistGradientBoostingRegressor - 5-Phase Multi-Milestone Curriculum)
-│   ├── 04_interview_model.pkl               (HistGradientBoostingClassifier - 9,300+ Question Bank & STAR Guide)
-│   ├── 05_linkedin_model.pkl                (HistGradientBoostingClassifier - Profile Rating & Audit)
-│   ├── 06_github_model.pkl                  (HistGradientBoostingClassifier - Open Source & Repo Quality)
-│   ├── 07_salary_prediction_model.pkl       (HistGradientBoostingRegressor - PPP-Adjusted Global Salary)
-│   ├── 08_career_recommendation_model.pkl   (HistGradientBoostingClassifier - Top 3 & Top 5 Career Shortlist)
-│   └── *_metrics.json                       (Accuracy, R² Scores & Validation Metrics)
-│
-├── catalogs/                        # 📚 Structured Curated Catalogs & Knowledge Bases
-│   ├── category_mappings.json               (Canonical dropdown lists & role mappings)
-│   ├── roadmap_curriculum_catalog.json      (47-Role 5-Phase Basic-to-Advanced Roadmaps & Project Blueprints)
-│   ├── interview_questions_catalog.json     (9,345 Unique Interview Questions with STAR Guidelines)
-│   └── skillgap_roles_catalog.json          (47 Target Roles with Standard Required Skills & Course Resources)
-│
 ├── training_scripts/                # ⚙️ Data Processing & Model Training Pipelines
-│   ├── train_roadmap_curriculum.py          (Trains Roadmap Model & builds 5-Phase Curriculums)
-│   ├── train_interview_catalog.py           (Compiles 9,300+ Role Questions & Trains Difficulty Classifier)
-│   ├── train_skillgap_catalog.py            (Compiles Required Skills Benchmarks & Trains Transition Model)
-│   └── extract_mappings.py                  (Extracts unique categories across all 8 datasets)
-│
-├── static/                          # 🎨 Modern Material 3 + Glassmorphism UI (Responsive)
-│   ├── index.html                           (Single-page Web Application)
-│   ├── css/m3-glass.css                     (Custom Glassmorphism, Dark Mode, Animations & Mobile Drawer)
-│   └── js/app.js                            (REST Client, GitHub Live Auto-Fetch, Dynamic API Connector)
-│
-├── mentor_engine.py                 # ⚡ Core Python Inference Engine for all 8 ML Models
-├── server.py                        # 🌐 FastAPI REST API Server (Port 8000)
-├── country_data.py                  # 🌍 Global Economic Matrix, Currencies & Numbeo 2026 PPP Indices
-├── career_utils.py                  # 🛠️ Encoding & Text Utility Helpers
-├── requirements.txt                 # 📦 Python Dependencies (FastAPI, Scikit-Learn, Pandas)
-├── Procfile                         # 🚀 Render / Cloud Backend Start Command
-├── vercel.json                      # 🚀 Vercel Frontend Deployment Configuration
-└── run_webapp.bat                   # 🚀 1-Click Local Web App Launcher
+├── render.yaml                      # 🚀 Render Blueprint Configuration
+└── run_webapp.bat                   # 🚀 1-Click Local Launcher (Backend :8000 + Frontend :3000)
 ```
 
 ---
@@ -84,22 +60,34 @@ d:/AI_Career_Mentor/
 
 ### 1. Deploy Backend to Render (100% Free):
 1. Go to **[Render.com](https://render.com/)** and sign in with GitHub.
-2. Click **New +** ➔ **Web Service** ➔ select `Rupam852/AI_Career_Mentor_BWU_AI_LAB_PROJECT`.
+2. Click **New +** ➔ **Web Service** ➔ select your repository.
 3. Set:
+   - **Root Directory:** `backend`
    - **Build Command:** `pip install -r requirements.txt`
    - **Start Command:** `uvicorn server:app --host 0.0.0.0 --port $PORT`
-4. Click **Deploy Web Service** ➔ Note your backend URL (e.g. `https://ai-career-mentor.onrender.com`).
+   - *(Optional)* **Environment Variable:** `ALLOWED_ORIGINS` = your Vercel URL (e.g. `https://your-app.vercel.app`) or `*`.
+4. Click **Deploy Web Service** ➔ Note your backend URL (e.g. `https://ai-career-mentor-backend-gfoc.onrender.com`).
 
 ### 2. Deploy Frontend to Vercel (100% Free):
-1. Go to **[Vercel.com](https://vercel.com/)** and import repository `Rupam852/AI_Career_Mentor_BWU_AI_LAB_PROJECT`.
-2. Vercel will automatically detect `vercel.json` and deploy the high-speed global frontend!
+1. Update `BACKEND_URL` in `frontend/config.js` if your Render URL is different.
+2. Go to **[Vercel.com](https://vercel.com/)** and import your repository.
+3. Set:
+   - **Root Directory:** `frontend`
+   - **Framework Preset:** `Other`
+4. Click **Deploy** — Vercel will serve the static frontend globally!
 
 ---
 
 ## 🚀 How to Run Locally
 
-Double-click [`run_webapp.bat`](file:///d:/AI_Career_Mentor/run_webapp.bat) or execute:
+Double-click [`run_webapp.bat`](file:///d:/AI_Career_Mentor_AI_LAB/run_webapp.bat), or run in two terminals:
 ```bash
-.\.venv\Scripts\uvicorn.exe server:app --host 0.0.0.0 --port 8000 --reload
+# Terminal 1 (Backend on port 8000)
+cd backend
+..\.venv\Scripts\uvicorn.exe server:app --host 0.0.0.0 --port 8000 --reload
+
+# Terminal 2 (Frontend on port 3000)
+cd frontend
+..\.venv\Scripts\python.exe -m http.server 3000
 ```
-Open **`http://localhost:8000`** in your browser.
+Open **`http://localhost:3000`** in your browser.

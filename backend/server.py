@@ -9,9 +9,7 @@ import os
 import sys
 from typing import List, Optional
 from fastapi import FastAPI, HTTPException
-from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 # Ensure models directory is accessible
@@ -28,11 +26,20 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Enable CORS for development
+# Enable CORS (supports Vercel frontend -> Render backend)
+# Optionally set ALLOWED_ORIGINS="https://your-app.vercel.app,http://localhost:3000"
+_raw_origins = os.getenv("ALLOWED_ORIGINS", "*").strip()
+if _raw_origins == "*":
+    _allow_origins = ["*"]
+    _allow_credentials = False
+else:
+    _allow_origins = [o.strip().rstrip("/") for o in _raw_origins.split(",") if o.strip()]
+    _allow_credentials = True
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=_allow_origins,
+    allow_credentials=_allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -307,22 +314,20 @@ def predict_career_recommendations(req: CareerRecRequest):
     )
 
 # =============================================================================
-# STATIC FILES SERVING
+# ROOT HEALTH / INFO ROUTE
 # =============================================================================
-STATIC_DIR = os.path.join(BASE_DIR, "static")
-os.makedirs(STATIC_DIR, exist_ok=True)
-os.makedirs(os.path.join(STATIC_DIR, "css"), exist_ok=True)
-os.makedirs(os.path.join(STATIC_DIR, "js"), exist_ok=True)
-
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-
 @app.get("/")
-def serve_index():
-    index_path = os.path.join(STATIC_DIR, "index.html")
-    if os.path.exists(index_path):
-        return FileResponse(index_path)
-    return {"message": "Material 3 Web App frontend initializing..."}
+def root():
+    return {
+        "service": "AI Career Mentor Intelligence Suite API",
+        "status": "online",
+        "models_loaded": len(engine.models),
+        "total_expected": 8,
+        "health": "/api/health",
+        "docs": "/docs",
+    }
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("server.py:app", host="0.0.0.0", port=8000, reload=True)
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("server:app", host="0.0.0.0", port=port, reload=True)
