@@ -85,6 +85,15 @@ class CareerMentorEngine:
             else:
                 print(f"Model file {path} not found.")
 
+        self.rl_policy = None
+        rl_path = os.path.join(MODELS_DIR, "rl_career_policy.npz")
+        if os.path.exists(rl_path):
+            try:
+                data = np.load(rl_path)
+                self.rl_policy = {k: data[k] for k in data.files}
+            except Exception as ex:
+                print(f"Error loading RL policy {rl_path}: {ex}")
+
     def _encode_val(self, val, classes_list):
         if not classes_list:
             return -1
@@ -1175,4 +1184,96 @@ class CareerMentorEngine:
             "top_recommendations": recommendations,
             "selected_interests_count": len(selected_interests),
             "match_score": match_score,
+        }
+
+    # =========================================================================
+    # 9. Reinforcement Learning Next-Best-Action Advisor (Double-DQN Policy)
+    # =========================================================================
+    def _rl_q_values(self, state: np.ndarray) -> np.ndarray:
+        x = state[None, :]
+        a1 = np.maximum(0.0, x @ self.rl_policy["W1"] + self.rl_policy["b1"])
+        a2 = np.maximum(0.0, a1 @ self.rl_policy["W2"] + self.rl_policy["b2"])
+        q = a2 @ self.rl_policy["W3"] + self.rl_policy["b3"]
+        return q[0]
+
+    def predict_rl_next_action(
+        self,
+        ats_score: float = 65.0,
+        skill_readiness: float = 60.0,
+        github_score: float = 55.0,
+        linkedin_score: float = 60.0,
+        interview_prep: float = 55.0,
+    ) -> dict:
+        if not self.rl_policy:
+            return {"error": "RL policy rl_career_policy.npz not loaded"}
+
+        actions = [
+            {"id": 0, "name": "Optimize Resume & ATS Keywords", "section": "section-resume"},
+            {"id": 1, "name": "Bridge Core Skill Gaps", "section": "section-skillgap"},
+            {"id": 2, "name": "Build & Document GitHub Portfolio", "section": "section-github"},
+            {"id": 3, "name": "Optimize LinkedIn Profile & Network", "section": "section-linkedin"},
+            {"id": 4, "name": "Practice STAR Mock Interviews", "section": "section-interview"},
+            {"id": 5, "name": "Apply to Target Roles", "section": None},
+        ]
+        weights = np.array([0.25, 0.25, 0.15, 0.15, 0.20], dtype=np.float32)
+
+        state = np.clip(
+            np.array([ats_score, skill_readiness, github_score, linkedin_score, interview_prep], dtype=np.float32) / 100.0,
+            0.0,
+            1.0,
+        )
+        overall_readiness = round(float(np.dot(state, weights)) * 100.0, 1)
+        is_ready = bool(overall_readiness >= 78.0 and state[0] >= 0.65 and state[1] >= 0.65 and state[4] >= 0.65)
+
+        q_vals = self._rl_q_values(state)
+        best_id = int(np.argmax(q_vals))
+        ranked = sorted(
+            [
+                {
+                    "id": a["id"],
+                    "action": a["name"],
+                    "section": a["section"],
+                    "q_score": round(float(q_vals[a["id"]]), 2),
+                }
+                for a in actions
+            ],
+            key=lambda item: item["q_score"],
+            reverse=True,
+        )
+
+        # Simulate greedy RL rollout (up to 6 steps) to show the roadmap to readiness
+        sim = state.copy()
+        plan = []
+        for step_idx in range(1, 7):
+            act_id = int(np.argmax(self._rl_q_values(sim)))
+            plan.append({
+                "step": step_idx,
+                "action": actions[act_id]["name"],
+                "section": actions[act_id]["section"],
+                "projected_readiness": round(float(np.dot(sim, weights)) * 100.0, 1),
+            })
+            if act_id == 5:
+                break
+            if act_id == 0:
+                sim[0] += 0.24 * (1.0 - sim[0])
+            elif act_id == 1:
+                sim[1] += 0.23 * (1.0 - sim[1])
+                sim[4] += 0.05 * (1.0 - sim[4])
+            elif act_id == 2:
+                sim[2] += 0.25 * (1.0 - sim[2])
+                sim[1] += 0.04 * (1.0 - sim[1])
+            elif act_id == 3:
+                sim[3] += 0.25 * (1.0 - sim[3])
+            elif act_id == 4:
+                sim[4] += 0.24 * (1.0 - sim[4])
+            sim = np.clip(sim, 0.0, 1.0)
+
+        return {
+            "recommended_action": actions[best_id]["name"],
+            "recommended_action_id": best_id,
+            "target_section": actions[best_id]["section"],
+            "overall_readiness": overall_readiness,
+            "is_interview_ready": is_ready,
+            "ranked_actions": ranked,
+            "action_plan": plan,
         }

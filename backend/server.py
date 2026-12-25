@@ -200,6 +200,13 @@ class CareerRecRequest(BaseModel):
     match_score: Optional[float] = None
     top_k: int = 5
 
+class RLNextActionRequest(BaseModel):
+    ats_score: float = 65.0
+    skill_readiness: float = 60.0
+    github_score: float = 55.0
+    linkedin_score: float = 60.0
+    interview_prep: float = 55.0
+
 # =============================================================================
 # API ROUTES
 # =============================================================================
@@ -376,6 +383,16 @@ def predict_career_recommendations(req: CareerRecRequest):
         education_level=req.education_level,
         selected_interests=req.selected_interests,
         top_k=req.top_k,
+    )
+
+@app.post("/api/rl/next-action")
+def predict_rl_next_action(req: RLNextActionRequest):
+    return get_engine().predict_rl_next_action(
+        ats_score=req.ats_score,
+        skill_readiness=req.skill_readiness,
+        github_score=req.github_score,
+        linkedin_score=req.linkedin_score,
+        interview_prep=req.interview_prep,
     )
 
 # =============================================================================

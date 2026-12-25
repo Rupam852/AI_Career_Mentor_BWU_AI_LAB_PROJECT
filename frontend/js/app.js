@@ -264,6 +264,54 @@ function getFloat(id, fallback = 0.0) {
 
 // Form Handlers
 function initForms() {
+    // 0. RL Next-Best-Action Advisor
+    document.getElementById("form-rl-advisor")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const resultEl = document.getElementById("rl-advisor-result");
+        if (resultEl) {
+            resultEl.style.display = "block";
+            resultEl.innerHTML = '<span style="color:var(--glow-cyan);">Computing optimal RL policy path...</span>';
+        }
+
+        const payload = {
+            ats_score: parseFloat(document.getElementById("rl-ats").value) || 0,
+            skill_readiness: parseFloat(document.getElementById("rl-skills").value) || 0,
+            github_score: parseFloat(document.getElementById("rl-github").value) || 0,
+            linkedin_score: parseFloat(document.getElementById("rl-linkedin").value) || 0,
+            interview_prep: parseFloat(document.getElementById("rl-interview").value) || 0,
+        };
+
+        const res = await apiPost("/api/rl/next-action", payload);
+        if (!res || res.error) {
+            if (resultEl) resultEl.innerHTML = `<span style="color:#f87171;">❌ ${res?.error || "Failed to run RL advisor."}</span>`;
+            return;
+        }
+
+        const planItems = (res.action_plan || []).map(step => `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.5rem 0.75rem; border-radius:10px; background:var(--glass-surface-1); border:1px solid var(--glass-border);">
+                <span><strong>Step ${step.step}:</strong> ${step.action}</span>
+                <span class="badge-pill badge-blue">${step.projected_readiness}% Ready</span>
+            </div>
+        `).join("");
+
+        const openBtn = res.target_section
+            ? `<button type="button" class="m3-btn" style="width:auto; padding:0.55rem 1.1rem;" onclick="document.querySelector('[data-target=\\'${res.target_section}\\']')?.click()">Open Recommended Tool</button>`
+            : `<span class="badge-pill badge-green">Ready to Apply</span>`;
+
+        if (resultEl) {
+            resultEl.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+                    <div>
+                        <div style="font-size:0.82rem; color:var(--md-sys-color-on-surface-variant);">Recommended Next Action (Current Readiness: ${res.overall_readiness}%)</div>
+                        <div style="font-size:1.2rem; font-weight:700; color:var(--glow-cyan); margin-top:2px;">${res.recommended_action}</div>
+                    </div>
+                    ${openBtn}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:0.45rem;">${planItems}</div>
+            `;
+        }
+    });
+
     // 1. Resume ATS
     document.getElementById("form-resume")?.addEventListener("submit", async (e) => {
         e.preventDefault();

@@ -1,0 +1,68 @@
+{
+  "episodes_trained": 1600,
+  "training_seconds": 9.01,
+  "eval_episodes": 100,
+  "eval_success_rate_pct": 100,
+  "eval_avg_reward": 16.25,
+  "eval_avg_steps": 12.14,
+  "eval_avg_final_readiness_pct": 79.7,
+  "walkthroughs": [
+    {
+      "scenario": "Fresher (Weak ATS & Skills)",
+      "initial_readiness": 35.8,
+      "final_readiness": 78.8,
+      "steps": 18,
+      "outcome": "hired_ready",
+      "total_reward": 16.55,
+      "action_plan": [
+        "Bridge Core Skill Gaps",
+        "Bridge Core Skill Gaps",
+        "Bridge Core Skill Gaps",
+        "Bridge Core Skill Gaps",
+        "Bridge Core Skill Gaps",
+        "Optimize Resume & ATS Keywords",
+        "Optimize Resume & ATS Keywords",
+        "Practice STAR Mock Interviews",
+        "Optimize Resume & ATS Keywords",
+        "Practice STAR Mock Interviews",
+        "Build & Document GitHub Portfolio",
+        "Optimize Resume & ATS Keywords",
+        "Optimize LinkedIn Profile & Network",
+        "Practice STAR Mock Interviews",
+        "Optimize LinkedIn Profile & Network",
+        "Build & Document GitHub Portfolio",
+        "Bridge Core Skill Gaps",
+        "Apply to Target Roles"
+      ]
+    },
+    {
+      "scenario": "Experienced Dev (Weak GitHub & LinkedIn)",
+      "initial_readiness": 64.2,
+      "final_readiness": 78.5,
+      "steps": 8,
+      "outcome": "hired_ready",
+      "total_reward": 16.05,
+      "action_plan": [
+        "Build & Document GitHub Portfolio",
+        "Optimize LinkedIn Profile & Network",
+        "Build & Document GitHub Portfolio",
+        "Optimize LinkedIn Profile & Network",
+        "Practice STAR Mock Interviews",
+        "Build & Document GitHub Portfolio",
+        "Optimize LinkedIn Profile & Network",
+        "Apply to Target Roles"
+      ]
+    },
+    {
+      "scenario": "Already Interview Ready",
+      "initial_readiness": 82.4,
+      "final_readiness": 82.4,
+      "steps": 1,
+      "outcome": "hired_ready",
+      "total_reward": 16.12,
+      "action_plan": [
+        "Apply to Target Roles"
+      ]
+    }
+  ]
+}

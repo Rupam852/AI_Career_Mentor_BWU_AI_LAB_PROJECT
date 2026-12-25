@@ -419,6 +419,37 @@
 
         </div>
 
+        <!-- RL Next-Best-Action Advisor (Double-DQN Policy) -->
+        <div class="m3-card" style="margin-top: 1.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <div>
+              <div class="card-title" style="font-size:1.08rem;">
+                <span class="material-symbols-outlined" style="color:var(--glow-cyan); font-size:20px;">route</span>
+                RL Next-Best-Action Advisor
+              </div>
+              <p style="margin:4px 0 0; font-size:0.84rem; color:var(--md-sys-color-on-surface-variant);">
+                Enter your current scores to let the trained Double-DQN Reinforcement Learning agent recommend your optimal next step.
+              </p>
+            </div>
+            <span class="badge-pill badge-blue">Double-DQN</span>
+          </div>
+
+          <form id="form-rl-advisor">
+            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+              <div class="m3-field"><label class="m3-label">Resume ATS (%)</label><input type="number" id="rl-ats" class="m3-input" min="0" max="100" value="62"></div>
+              <div class="m3-field"><label class="m3-label">Skill Readiness (%)</label><input type="number" id="rl-skills" class="m3-input" min="0" max="100" value="55"></div>
+              <div class="m3-field"><label class="m3-label">GitHub Score (%)</label><input type="number" id="rl-github" class="m3-input" min="0" max="100" value="50"></div>
+              <div class="m3-field"><label class="m3-label">LinkedIn Score (%)</label><input type="number" id="rl-linkedin" class="m3-input" min="0" max="100" value="60"></div>
+              <div class="m3-field"><label class="m3-label">Interview Prep (%)</label><input type="number" id="rl-interview" class="m3-input" min="0" max="100" value="52"></div>
+            </div>
+            <button type="submit" class="m3-btn m3-btn-primary">
+              <span class="material-symbols-outlined">auto_awesome</span> Recommend Optimal Next Step
+            </button>
+          </form>
+
+          <div id="rl-advisor-result" style="display:none; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--glass-border);"></div>
+        </div>
+
       </section>
 
       <!-- SECTION 1: RESUME ATS -->
