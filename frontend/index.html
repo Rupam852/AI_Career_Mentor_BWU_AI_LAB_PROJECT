@@ -130,29 +130,28 @@
           </div>
         </div>
 
-        <!-- Direct AI Model Intelligence, Scoring Architecture & Accuracy Section -->
-        <div class="m3-card" style="margin-bottom: 2rem; border: 1px solid rgba(56, 189, 248, 0.35); background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.75) 100%);">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:1.25rem;">
-            <div>
-              <span class="accuracy-trust-ribbon">
-                <span class="material-symbols-outlined" style="font-size:16px;">verified</span> Verified AI Intelligence • 1.6 Million Records
-              </span>
-              <h2 style="font-size: 1.55rem; font-weight: 800; color: #fff; margin: 0.6rem 0 0.35rem; display:flex; align-items:center; gap:0.6rem;">
-                <span class="material-symbols-outlined" style="color:var(--glow-cyan);">insights</span>
-                AI Scoring Engine & Model Accuracy Matrix
-              </h2>
-              <p style="color: var(--md-sys-color-on-surface-variant); font-size: 0.93rem; margin: 0; max-width: 860px; line-height: 1.55;">
-                Every assessment is powered by 8 specialized machine learning models trained on 1,600,000 verified career records (200,000 rows per model). Below is the exact scoring architecture, statistical reliability benchmarks, and action guidelines.
-              </p>
+        <!-- Direct AI Model Intelligence, Scoring Architecture & Accuracy Dropdown -->
+        <details class="m3-card scoring-accordion" style="margin-bottom: 2rem;">
+          <summary class="scoring-accordion-summary">
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+              <span class="material-symbols-outlined" style="color:var(--glow-cyan); font-size:22px;">insights</span>
+              <div>
+                <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--md-sys-color-on-surface); margin: 0;">
+                  AI Scoring Engine & Model Accuracy Matrix
+                </h2>
+                <p style="color: var(--md-sys-color-on-surface-variant); font-size: 0.83rem; margin: 2px 0 0 0;">
+                  94.2% Overall Precision • ±2.1 Pts Margin • 1.6M Verified Records
+                </p>
+              </div>
             </div>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <span class="badge-pill badge-green">94.2% Overall Precision</span>
-              <span class="badge-pill badge-blue">±2.1 Pts Error Margin</span>
-              <span class="badge-pill badge-purple">Numbeo 2026 CoL</span>
+            <div style="display:flex; align-items:center; gap:0.65rem;">
+              <span class="badge-pill badge-green">94.2% Precision</span>
+              <span class="material-symbols-outlined scoring-chevron">expand_more</span>
             </div>
-          </div>
+          </summary>
 
-          <div class="score-grid-3col">
+          <div class="scoring-accordion-body">
+            <div class="score-grid-3col">
             <!-- Card 1: How Scores are Derived -->
             <div class="score-feature-card">
               <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
@@ -200,7 +199,8 @@
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </details>
 
         <!-- Section Header with Clean Segmented View Switcher -->
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">

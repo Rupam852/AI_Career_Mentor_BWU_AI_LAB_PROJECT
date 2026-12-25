@@ -2287,3 +2287,37 @@ body.light-mode :where(a, button, input, select, textarea, summary, [tabindex]):
   }
 }
 
+/* 7. Scoring Matrix Collapsible Dropdown (<details>) */
+.scoring-accordion {
+  padding: 1rem 1.35rem;
+}
+
+.scoring-accordion-summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.scoring-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.scoring-chevron {
+  color: var(--md-sys-color-on-surface-variant);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scoring-accordion[open] .scoring-chevron {
+  transform: rotate(180deg);
+}
+
+.scoring-accordion-body {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--glass-border);
+}
+
